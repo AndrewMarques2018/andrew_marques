@@ -1,34 +1,38 @@
 import type { IconType } from 'react-icons';
 import { FaJava } from 'react-icons/fa';
 import {
-  SiReact, SiTypescript, SiNodedotjs, SiNextdotjs, SiNestjs, SiPostgresql,
-  SiMysql, SiDocker, SiAmazon, SiFirebase, SiGit, SiFigma,
-  SiKotlin, SiUnity, SiPhp, SiLaravel
-} from 'react-icons/si'; // Importando os ícones
+  SiReact, SiTypescript, SiNodedotjs, SiNextdotjs, SiNestjs,
+  SiPostgresql, SiMysql, SiDocker, SiAmazon, SiFirebase,
+  SiGit, SiFigma, SiPhp, SiLaravel
+} from 'react-icons/si';
 
-// Definimos um tipo para nossas habilidades para ter autocompletar e segurança
 export interface Skill {
   name: string;
-  icon: IconType; // O tipo para um componente React
+  icon: IconType;
 }
 
 export const skillsData: Skill[] = [
+  // --- Fullstack Web Core ---
   { name: 'React', icon: SiReact },
-  { name: 'TypeScript', icon: SiTypescript },
-  { name: 'Node.js', icon: SiNodedotjs },
+  { name: 'React Native', icon: SiReact },
   { name: 'Next.js', icon: SiNextdotjs },
+  { name: 'Node.js', icon: SiNodedotjs },
   { name: 'NestJS', icon: SiNestjs },
-  { name: 'React Native', icon: SiReact }, // Reutilizando o ícone do React
-  { name: 'PHP', icon: SiPhp },
-  { name: 'Laravel', icon: SiLaravel },
+  { name: 'TypeScript', icon: SiTypescript },
+
+  // --- Backend e Infraestrutura ---
   { name: 'PostgreSQL', icon: SiPostgresql },
   { name: 'MySQL', icon: SiMysql },
   { name: 'Docker', icon: SiDocker },
   { name: 'AWS', icon: SiAmazon },
   { name: 'Firebase', icon: SiFirebase },
+
+  // --- Outras stacks (secundárias) ---
+  { name: 'Java', icon: FaJava },
+  { name: 'PHP', icon: SiPhp },
+  { name: 'Laravel', icon: SiLaravel },
+
+  // --- Ferramentas e Design ---
   { name: 'Git', icon: SiGit },
   { name: 'Figma', icon: SiFigma },
-  { name: 'Kotlin', icon: SiKotlin },
-  { name: 'Unity', icon: SiUnity },
-  { name: 'Java', icon: FaJava },
 ];
