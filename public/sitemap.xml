@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://andrewmarques2018.netlify.app/</loc>
+    <lastmod>2025-11-05</lastmod>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Projeto externo BioLógico -->
+  <url>
+    <loc>https://biologico.up.railway.app/</loc>
+    <lastmod>2024-10-01</lastmod>
+    <priority>0.6</priority>
+  </url>
+</urlset>
