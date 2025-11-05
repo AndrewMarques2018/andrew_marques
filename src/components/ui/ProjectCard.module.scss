@@ -28,9 +28,9 @@
 
 .mediaContainer {
   width: 100%;
-  aspect-ratio: 16 / 9; // Proporção de vídeo
   background-color: #000;
-  height: 48%;
+  height: 44%;
+  overflow: hidden;
 }
 
 .media {
@@ -40,6 +40,7 @@
 }
 
 .content {
+  height: 56%;
   padding: theme.$spacing-lg;
   display: flex;
   flex-direction: column;
@@ -53,10 +54,17 @@
 }
 
 .description {
-  font-size: 0.95rem;
+  font-size: 12pt;
   line-height: 1.5;
   margin-bottom: theme.$spacing-md;
   flex-grow: 1; // Empurra a stack e os links para baixo
+  height: 32%;
+  overflow: hidden;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .stack {
