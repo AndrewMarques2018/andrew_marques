@@ -1,7 +1,8 @@
 // src/components/layout/Footer.tsx
 
-import styles from './Footer.module.scss';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import styles from "./Footer.module.scss";
+import { Github, Linkedin, Mail } from "lucide-react";
+import me from "../../data/me.json";
 
 interface FooterProps {
   id: string;
@@ -18,7 +19,11 @@ const Footer = ({ id }: FooterProps) => {
           <div className={styles.about}>
             <h3>Sobre Mim</h3>
             <p className={styles.name}>Andrew Marques</p>
-            <p className={styles.role}>Desenvolvedor Full Stack</p>
+            <p className={styles.role}>{me.role}</p>
+            <p>
+              Foco em backend, APIs e arquitetura de sistemas, com experiência
+              em construção de aplicações completas e integração de serviços.
+            </p>
           </div>
 
           {/* Coluna 2: Contato */}
@@ -26,13 +31,21 @@ const Footer = ({ id }: FooterProps) => {
             <h3>Contato</h3>
             <ul>
               <li>
-                <a href="https://github.com/AndrewMarques2018" target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://github.com/AndrewMarques2018"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Github size={18} />
                   <span>GitHub</span>
                 </a>
               </li>
               <li>
-                <a href="https://www.linkedin.com/in/andrewmarques2018/" target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://www.linkedin.com/in/andrewmarques2018/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Linkedin size={18} />
                   <span>LinkedIn</span>
                 </a>
@@ -48,10 +61,11 @@ const Footer = ({ id }: FooterProps) => {
 
           {/* Coluna 3: Sobre este Site */}
           <div className={styles.siteInfo}>
-            <h3>Sobre este Site</h3>
+            <h3>Especialidade</h3>
             <p>
-              Este portfólio foi construído com React, TypeScript, Vite e SCSS, 
-              com deploy contínuo na plataforma Netlify.
+              Node.js, NestJS, TypeScript, PostgreSQL e React. Atuação em APIs
+              REST, autenticação, integração de serviços e arquitetura de
+              aplicações escaláveis.
             </p>
           </div>
         </div>

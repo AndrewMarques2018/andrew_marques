@@ -1,4 +1,4 @@
-@use '../../styles/theme' as theme;
+@use "../../styles/theme" as theme;
 
 .header {
   position: fixed;
@@ -7,7 +7,9 @@
   width: 100%;
   padding: theme.$spacing-lg 0;
   z-index: 1000; // Garante que o header fique acima de todo o conteúdo
-  transition: background-color 0.4s ease-out, padding 0.4s ease-out;
+  transition:
+    background-color 0.4s ease-out,
+    padding 0.4s ease-out;
 
   // Estilo do Header quando a página é rolada
   &.scrolled {
@@ -72,7 +74,7 @@
 
       // Efeito de sublinhado no hover
       &::after {
-        content: '';
+        content: "";
         position: absolute;
         bottom: -4px;
         left: 0;
@@ -96,19 +98,47 @@
   }
 }
 
-.resumeButton {
-  background-color: transparent;
-  color: theme.$color-primary;
-  border: 2px solid theme.$color-primary;
-  padding: theme.$spacing-sm theme.$spacing-lg;
-  border-radius: theme.$border-radius;
-  text-decoration: none;
-  font-weight: 600;
-  transition: background-color theme.$transition-speed, color theme.$transition-speed;
+.resumeContent {
+  display: flex;
+  align-items: center;
+  gap: theme.$spacing-sm;
 
-  &:hover {
-    background-color: theme.$color-primary;
-    color: theme.$color-background-dark;
+  .resumeButton {
+    background-color: transparent;
+    color: theme.$color-primary;
+    border: 2px solid theme.$color-primary;
+    padding: theme.$spacing-sm theme.$spacing-lg;
+    border-radius: theme.$border-radius;
+    text-decoration: none;
+    font-weight: 600;
+    transition:
+      background-color theme.$transition-speed,
+      color theme.$transition-speed;
+
+    &:hover {
+      background-color: theme.$color-primary;
+      color: theme.$color-background-dark;
+    }
+  }
+
+  .downloadIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: theme.$color-primary;
+    border: 2px solid theme.$color-primary;
+    border-radius: theme.$border-radius;
+
+    padding: theme.$spacing-sm;
+    cursor: pointer;
+
+    transition: all theme.$transition-speed;
+
+    &:hover {
+      background-color: theme.$color-primary;
+      color: theme.$color-background-dark;
+    }
   }
 }
 
@@ -120,7 +150,9 @@
   .nav {
     // 1. Posicionamento do Dropdown
     position: absolute;
-    top: calc(100% + #{theme.$spacing-sm}); // Posiciona abaixo do container do header
+    top: calc(
+      100% + #{theme.$spacing-sm}
+    ); // Posiciona abaixo do container do header
     left: 0;
     right: 0;
     width: 100%;
@@ -135,7 +167,9 @@
     opacity: 0;
     transform: translateY(-10px);
     pointer-events: none; // Impede interação quando escondido
-    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    transition:
+      opacity 0.3s ease-out,
+      transform 0.3s ease-out;
 
     // 4. Layout Interno do Dropdown
     flex-direction: column;

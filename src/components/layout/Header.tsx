@@ -1,8 +1,8 @@
-import styles from './Header.module.scss';
+import styles from "./Header.module.scss";
 
-import logo from '/Logo.png'
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import logo from "/Logo.png";
+import { useState, useEffect } from "react";
+import { Download, Menu, X } from "lucide-react";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -19,17 +19,17 @@ const Header = () => {
     };
 
     // Adiciona o listener de evento quando o componente monta
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
 
     // Remove o listener quando o componente desmonta (boa prática para evitar memory leaks)
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 
   // A classe 'scrolled' será adicionada condicionalmente
-  const headerClasses = `${styles.header} ${isScrolled ? styles.scrolled : ''}`;
-  const navClasses = `${styles.nav} ${isMenuOpen ? styles.open : ''}`;
+  const headerClasses = `${styles.header} ${isScrolled ? styles.scrolled : ""}`;
+  const navClasses = `${styles.nav} ${isMenuOpen ? styles.open : ""}`;
 
   // Função para abrir/fechar o menu
   const toggleMenu = () => {
@@ -51,22 +51,50 @@ const Header = () => {
         <nav className={navClasses}>
           <ul>
             {/* Adicionaremos links para as seções aqui no futuro */}
-            <li><a onClick={closeMenu} href="#projetos">Projetos</a></li>
-            <li><a onClick={closeMenu} href="#habilidades">Habilidades</a></li>
-            <li><a onClick={closeMenu} href="#contato">Contato</a></li>
+            <li>
+              <a onClick={closeMenu} href="#projetos">
+                Projetos
+              </a>
+            </li>
+            <li>
+              <a onClick={closeMenu} href="#habilidades">
+                Habilidades
+              </a>
+            </li>
+            <li>
+              <a onClick={closeMenu} href="#contato">
+                Contato
+              </a>
+            </li>
           </ul>
-          <a
-            href="/Curriculo2025.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.resumeButton}
-            onClick={closeMenu}
-          >
-            Currículo
-          </a>
+
+          <div className={styles.resumeContent}>
+            <a
+              href="/Andrew_Marques_Eng_Software.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.resumeButton}
+              onClick={closeMenu}
+            >
+              Currículo
+            </a>
+
+            <a
+              href="/Andrew Marques - Engenheiro de Software.pdf"
+              download
+              className={styles.downloadIcon}
+              onClick={closeMenu}
+            >
+              <Download size={18} />
+            </a>
+          </div>
         </nav>
 
-        <button className={styles.menuButton} onClick={toggleMenu} aria-label="Abrir menu">
+        <button
+          className={styles.menuButton}
+          onClick={toggleMenu}
+          aria-label="Abrir menu"
+        >
           {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>

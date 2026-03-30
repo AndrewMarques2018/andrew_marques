@@ -12,27 +12,35 @@ export interface Skill {
 }
 
 export const skillsData: Skill[] = [
-  // --- Fullstack Web Core ---
-  { name: 'React', icon: SiReact },
-  { name: 'React Native', icon: SiReact },
-  { name: 'Next.js', icon: SiNextdotjs },
-  { name: 'Node.js', icon: SiNodedotjs },
+  // --- Core Backend (mais importante) ---
   { name: 'NestJS', icon: SiNestjs },
+  { name: 'Node.js', icon: SiNodedotjs },
   { name: 'TypeScript', icon: SiTypescript },
 
-  // --- Backend e Infraestrutura ---
+  // --- Banco de Dados ---
   { name: 'PostgreSQL', icon: SiPostgresql },
   { name: 'MySQL', icon: SiMysql },
+
+  // --- Arquitetura / Infra ---
   { name: 'Docker', icon: SiDocker },
   { name: 'AWS', icon: SiAmazon },
+
+  // --- Frontend (secundário estratégico) ---
+  { name: 'Next.js', icon: SiNextdotjs },
+  { name: 'React', icon: SiReact },
+
+  // --- Mobile ---
+  { name: 'React Native', icon: SiReact },
+
+  // --- Integrações / BaaS ---
   { name: 'Firebase', icon: SiFirebase },
 
-  // --- Outras stacks (secundárias) ---
+  // --- Secundárias ---
   { name: 'Java', icon: FaJava },
   { name: 'PHP', icon: SiPhp },
   { name: 'Laravel', icon: SiLaravel },
 
-  // --- Ferramentas e Design ---
+  // --- Ferramentas ---
   { name: 'Git', icon: SiGit },
   { name: 'Figma', icon: SiFigma },
 ];
