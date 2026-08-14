@@ -1,305 +1,371 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Andrew Marques - CV</title>
 
-    <style>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrew Marques - Software Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #20272f;
+      --bg-light: #2a353c;
+      --text-main: #c1c9d0;
+      --text-highlight: #eaeff2;
+      --primary: #55c6c1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .resume-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: var(--bg-light);
+      padding: 50px;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .header {
+      border-bottom: 2px solid rgba(85, 198, 193, 0.2);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .name {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .title {
+      font-size: 16px;
+      color: var(--text-highlight);
+      font-weight: 400;
+      margin-top: 4px;
+      font-family: monospace;
+    }
+
+    .contact {
+      font-size: 13px;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .contact span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .contact a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact a:hover {
+      color: var(--primary);
+    }
+
+    .section {
+      margin-bottom: 35px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 15px;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: rgba(85, 198, 193, 0.2);
+    }
+
+    .summary {
+      font-size: 14px;
+      text-align: justify;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-category {
+      font-size: 13px;
+    }
+
+    .skill-category strong {
+      display: block;
+      color: var(--text-highlight);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .job {
+      margin-bottom: 25px;
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .job-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-highlight);
+    }
+
+    .job-company {
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .job-date {
+      font-size: 13px;
+      color: #88929b;
+      font-family: monospace;
+    }
+
+    ul.job-details {
+      padding-left: 20px;
+      margin: 0;
+      font-size: 13.5px;
+    }
+
+    ul.job-details li {
+      margin-bottom: 8px;
+    }
+
+    ul.job-details li strong {
+      color: var(--text-highlight);
+    }
+
+    @media print {
       body {
-        font-family: "Segoe UI", Arial, sans-serif;
+        background-color: #ffffff;
+        color: #333333;
+      }
+
+      .resume-container {
+        box-shadow: none;
         margin: 0;
-        background: #f5f6f8;
-        color: #1a1a1a;
-      }
-
-      .container {
-        max-width: 900px;
-        margin: 40px auto;
-        background: #fff;
-        padding: 40px;
-      }
-
-      .header {
-        border-bottom: 2px solid #eee;
-        padding-bottom: 20px;
-        margin-bottom: 20px;
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+        background-color: transparent;
       }
 
       .name {
-        font-size: 26px;
-        font-weight: 700;
+        color: #1a1a1a;
       }
 
       .title {
-        font-size: 14px;
-        color: #555;
-        margin-top: 5px;
+        color: #555555;
       }
 
-      .contact {
-        font-size: 12px;
-        color: #666;
-        margin-top: 8px;
-        line-height: 1.5;
-      }
-
-      .section {
-        margin-top: 25px;
+      .contact a {
+        color: #333333;
       }
 
       .section-title {
-        font-size: 13px;
-        text-transform: uppercase;
-        font-weight: bold;
-        color: #666;
-        margin-bottom: 10px;
-        letter-spacing: 1px;
+        color: #1a1a1a;
       }
 
-      .summary {
-        font-size: 14px;
-        line-height: 1.6;
+      .section-title::after {
+        background-color: #dddddd;
       }
 
-      .stack {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-        font-size: 13px;
+      .job-title,
+      .skill-category strong,
+      ul.job-details li strong {
+        color: #1a1a1a;
       }
 
-      .stack strong {
-        display: block;
-        margin-bottom: 2px;
+      .job-company {
+        color: #444444;
       }
 
+      .job-date {
+        color: #666666;
+      }
+
+      .section,
       .job {
-        margin-bottom: 18px;
+        page-break-inside: avoid;
       }
+    }
+  </style>
+</head>
 
-      .job-title {
-        font-weight: bold;
-        font-size: 14px;
-      }
+<body>
 
-      .job-subtitle {
-        font-size: 13px;
-        color: #666;
-        margin-bottom: 6px;
-      }
+  <div class="resume-container">
 
-      ul {
-        padding-left: 18px;
-        margin: 0;
-      }
+    <!-- HEADER -->
+    <header class="header">
+      <div class="name">Andrew Marques</div>
+      <div class="title">&lt; Software Engineer | NestJS & TypeScript Specialist /&gt;</div>
+      <div class="contact">
+        <span>Fortaleza/CE</span>
+        <span>•</span>
+        <span><a href="tel:+5585991745652">(85) 99174-5652</a></span>
+        <span>•</span>
+        <span><a href="mailto:andrewmarques2018@gmail.com">andrewmarques2018@gmail.com</a></span>
+        <span>•</span>
+        <span><a href="https://linkedin.com/in/andrewmarques2018"
+            target="_blank">linkedin.com/in/andrewmarques2018</a></span>
+      </div>
+    </header>
 
-      li {
-        font-size: 13px;
-        margin-bottom: 5px;
-        line-height: 1.4;
-      }
+    <!-- RESUMO -->
+    <section class="section">
+      <h2 class="section-title">Sobre Mim</h2>
+      <div class="summary">
+        Engenheiro de Software especialista no ecossistema TypeScript e NestJS, focado em Clean Architecture,
+        Domain-Driven Design (DDD) e Event-Driven Architecture. Atuo no desenho e desenvolvimento de sistemas
+        distribuídos, orquestração omnichannel, mensageria e integrações B2B de missão crítica, garantindo resiliência,
+        segurança e alta disponibilidade nas operações.
+      </div>
+    </section>
 
-      .project {
-        margin-bottom: 15px;
-      }
-
-      @media print {
-        body {
-          background: white;
-        }
-
-        .container {
-          margin: 0;
-          box-shadow: none;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <div class="container">
-      <!-- HEADER -->
-      <div class="header">
-        <div class="name">Andrew Marques</div>
-        <div class="title">
-          Engenheiro de Software (Fullstack) | Node.js, NestJS, React |
-          Arquitetura e APIs
+    <!-- STACK TÉCNICA -->
+    <section class="section">
+      <h2 class="section-title">Competências Core</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <strong>Arquitetura & Engenharia</strong>
+          Clean Architecture, DDD, Padrão Saga, Event-Driven Architecture, Microserviços.
         </div>
-
-        <div class="contact">
-          Fortaleza/CE • (85) 99174-5968 • andrewmarques2018@gmail.com •
-          linkedin.com/in/andrewmarques2018
+        <div class="skill-category">
+          <strong>Backend & APIs</strong>
+          TypeScript (Strict Mode), Node.js, NestJS, APIs REST, JWT, Rate Limiting.
+        </div>
+        <div class="skill-category">
+          <strong>Mensageria & Assincronismo</strong>
+          Redis, BullMQ, Kafka, Dead Letter Queues (DLQ), Idempotência Dupla.
+        </div>
+        <div class="skill-category">
+          <strong>Bancos de Dados & ORM</strong>
+          PostgreSQL, Prisma ORM, MySQL, Modelagem Multi-Tenant, Event Sourcing.
+        </div>
+        <div class="skill-category">
+          <strong>Infraestrutura & Cloud</strong>
+          Docker, AWS, Railway, Linux (Pop!_OS), Git/CI-CD.
+        </div>
+        <div class="skill-category">
+          <strong>Visão de Produto (Frontend)</strong>
+          Next.js, React, React Native, SCSS, TailwindCSS.
         </div>
       </div>
+    </section>
 
-      <!-- RESUMO -->
-      <div class="section">
-        <div class="section-title">Resumo Profissional</div>
-        <div class="summary">
-          Desenvolvedor Fullstack com forte atuação em backend, focado na
-          construção de APIs, integração de sistemas e arquitetura de aplicações
-          escaláveis.<br /><br />
-          Experiência no desenvolvimento de soluções completas, atuando desde o
-          levantamento de requisitos até a entrega em produção, com participação
-          em projetos de transformação digital no setor público e
-          desenvolvimento de produtos como freelancer. Atua principalmente com
-          Node.js, NestJS, React e TypeScript.
+    <!-- EXPERIÊNCIA PROFISSIONAL -->
+    <section class="section">
+      <h2 class="section-title">Experiência Profissional</h2>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">Engenheiro de Software Especialista</span>
+            <span class="job-company"> — Petskin</span>
+          </div>
+          <span class="job-date">06/2026 – Presente</span>
         </div>
-      </div>
-
-      <!-- STACK -->
-      <div class="section">
-        <div class="section-title">Stack Técnica</div>
-
-        <div class="stack">
-          <div>
-            <strong>Backend</strong>
-            Node.js, NestJS, TypeScript<br />
-            APIs REST, JWT, roles, integrações
-          </div>
-
-          <div>
-            <strong>Frontend</strong>
-            React, Next.js, TypeScript
-          </div>
-
-          <div>
-            <strong>Mobile</strong>
-            React Native
-          </div>
-
-          <div>
-            <strong>Banco de Dados</strong>
-            PostgreSQL, MySQL, Prisma
-          </div>
-
-          <div>
-            <strong>Arquitetura</strong>
-            Modularização, separação por camadas, modelagem de sistemas
-          </div>
-
-          <div>
-            <strong>Infraestrutura</strong>
-            Docker, AWS, Railway, Git
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="section-title">Idiomas</div>
-        <ul>
-          <li>Inglês – Básico (Foco em leitura técnica e documentação)</li>
+        <ul class="job-details">
+          <li><strong>Orquestrador Omnichannel:</strong> Arquitetou um Middleware Event-Driven em NestJS e TypeScript,
+            automatizando 100% da conciliação logística e de vendas entre múltiplos gateways (Mercado Livre, Amazon,
+            IUGU) e o ERP Bling.</li>
+          <li><strong>Resiliência e Assincronismo:</strong> Implementação de processamento assíncrono com mensageria via
+            Redis e BullMQ, configurando políticas de backoff exponencial e Dead Letter Queues (DLQ).</li>
+          <li><strong>Integridade Transacional:</strong> Assegurou integridade em cenários de alta concorrência
+            estruturando um motor de dupla validação de idempotência (Banco de Dados + ERP).</li>
         </ul>
       </div>
 
-      <!-- EXPERIÊNCIA -->
-      <div class="section">
-        <div class="section-title">Experiência Profissional</div>
-
-        <div class="job">
-          <div class="job-title">Desenvolvedor Fullstack</div>
-          <div class="job-subtitle">
-            Plano Consultoria – Projeto MGI (Governo Federal) - 12/2022
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">Arquiteto de Software & Tech Lead</span>
+            <span class="job-company"> — Consultoria B2B / Projetos Independentes</span>
           </div>
-
-          <ul>
-            <li>
-              Desenvolvimento e manutenção de APIs do zero para automação de sistemas governamentais (Gov.br e BPM Lecom), suportando ambientes de alta volumetria, como o MGI, que atinge mais de 200 mil processos em um único mês.
-            </li>
-            <li>
-              Construção de fluxos complexos de automação, envolvendo geração de documentos, disparo de e-mails e integração com robôs em Java.
-            </li>
-            <li>
-              Manipulação e modelagem de banco de dados (MySQL) para processamento de alto volume de informações (Big Data), com foco rigoroso em performance e estabilidade.
-            </li>
-            <li>
-              Atuação direta no ciclo completo (requisitos, desenvolvimento, deploy e suporte), incluindo diagnóstico técnico contínuo com stakeholders para resolução de problemas críticos.
-            </li>
-          </ul>
-
-          <div class="job-subtitle" style="margin-top: 8px">Destaques:</div>
-          <ul>
-            <li>
-              API para aplicação da Vigilância Sanitária integrada ao sistema BPM.
-            </li>
-            <li>
-              Integração com a API do COMEXSTAT (MDIC), orquestrando um grande fluxo e processamento de dados governamentais.
-            </li>
-          </ul>
-      </div>
-
-      <!-- FREELANCER -->
-      <div class="section">
-        <div class="section-title">Experiência Freelancer</div>
-
-        <div class="job">
-          <div class="job-title">Desenvolvedor Fullstack (Freelancer)</div>
-          <div class="job-subtitle">
-            Projetos sob demanda com foco em arquitetura e integrações
-          </div>
+          <span class="job-date">01/2024 – Presente</span>
         </div>
-
-        <div class="project">
-          <div class="job-title">SouJus (Plataforma Jurídica) - 01/2025</div>
-          <ul>
-            <li>Arquitetura e desenvolvimento completo da aplicação</li>
-            <li>Frontend em React + TypeScript</li>
-            <li>Backend com Firebase (Auth, Firestore, Functions)</li>
-            <li>Integração com Mercado Pago (assinaturas)</li>
-            <li>Geração automática de documentos PDF e DOCX</li>
-          </ul>
-        </div>
-
-        <div class="project">
-          <div class="job-title">Tabela Plus (Aplicativo Mobile) - 01/2025</div>
-          <ul>
-            <li>Aplicação mobile com React Native</li>
-            <li>Estruturação de dados e lógica de busca otimizada</li>
-            <li>Integração com sistema web</li>
-            <li>Proteção de conteúdo e controle de acesso</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- PROJETOS -->
-      <div class="section">
-        <div class="section-title">Projetos</div>
-
-        <div class="project">
-          <div class="job-title">EcoMap (Plataforma de Sustentabilidade) - 01/2026</div>
-
-          <ul>
-            <li>Arquitetura fullstack com NestJS, Next.js e PostgreSQL</li>
-            <li>Liderança técnica e organização da equipe</li>
-            <li>Backend modular (auth, usuários, denúncias, ranking)</li>
-            <li>Autenticação JWT e controle de acesso por roles</li>
-            <li>Integração com Google Maps e Cloudinary</li>
-            <li>Deploy e infraestrutura em cloud (Railway)</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- FORMAÇÃO -->
-      <div class="section">
-        <div class="section-title">Formação Acadêmica</div>
-        <div class="summary">
-          Engenharia de Software – Universidade UniAteneu (em andamento)
-        </div>
-      </div>
-
-      <!-- CURSOS -->
-      <div class="section">
-        <div class="section-title">Formação Complementar</div>
-
-        <ul>
-          <li>Engenharia de Plataformas e DevOps – Cesar School - 2025</li>
-          <li>Backend com Java (Spring Boot) – DIO - 2025</li>
-          <li>
-            Desenvolvimento Web com JavaScript, TypeScript e Node.js – Udemy - 2024
+        <ul class="job-details">
+          <li><strong>SincroOne (IPaaS Multi-Tenant):</strong> Desenho arquitetural de middleware de missão crítica.
+            Aplicação do Padrão Saga para consistência eventual e prevenção de condições de corrida (Distributed Lock).
           </li>
-          <li>Métodos Ágeis (Scrum e Kanban) – Cesar School - 2025</li>
+          <li><strong>Dynamic Report Engine:</strong> Desenvolvimento de pipeline ETL em memória (TypeScript) baseado em
+            Schema-driven design para aplicar Data Coalescing e extrair métricas estratégicas de negócio (LTV, Churn).
+          </li>
+          <li><strong>EcoMap:</strong> Liderou tecnicamente uma equipe de 6 pessoas na entrega de uma plataforma
+            fundamentada na ecofilosofia de Rousseau, modelando contextos claros e integrações isoladas em NestJS.</li>
+          <li><strong>SouJus (Plataforma SaaS):</strong> Engenharia de backend serverless e automação de pagamentos
+            (Mercado Pago), orquestrando webhooks e gerando contratos jurídicos dinâmicos.</li>
         </ul>
       </div>
-    </div>
-  </body>
+
+      <div class="job">
+        <div class="job-header">
+          <div>
+            <span class="job-title">Desenvolvedor Full Stack</span>
+            <span class="job-company"> — Plano Consultoria</span>
+          </div>
+          <span class="job-date">12/2022 – 05/2026</span>
+        </div>
+        <ul class="job-details">
+          <li><strong>Migração Arquitetural:</strong> Liderou a atualização de ambientes legados Lecom da versão 5.30
+            para 5.60, assegurando a integridade de dados e estabilidade de operação para os clientes.</li>
+          <li><strong>Pioneirismo Tecnológico:</strong> Inseriu o ecossistema TypeScript e React Native na empresa,
+            sendo o responsável técnico pelo app Visa Mobi (offline-first) utilizado em inspeções em campo.</li>
+          <li><strong>Sistemas Governamentais:</strong> Construiu fluxos complexos de automação (BPM) integrados a robôs
+            em Java e à plataforma Gov.br, otimizando o processamento de alto volume de dados transacionais.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FORMAÇÃO E CURSOS -->
+    <section class="section">
+      <h2 class="section-title">Formação e Qualificações</h2>
+      <ul class="job-details" style="list-style-type: none; padding-left: 0;">
+        <li><strong>Engenharia de Software</strong> — Universidade UniAteneu (Graduação em andamento)</li>
+        <li><strong>Engenharia de Plataformas e DevOps</strong> — Cesar School (72h)</li>
+        <li><strong>Métodos Ágeis (Scrum e Kanban)</strong> — Cesar School</li>
+        <li><strong>Bancos de Dados Relacionais & Arquitetura</strong> — Udemy (40h)</li>
+      </ul>
+    </section>
+
+  </div>
+</body>
+
 </html>

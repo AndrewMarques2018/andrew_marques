@@ -1,0 +1,24 @@
+{
+  "about": "Engenheiro de Software com foco em sistemas distribuídos, integrações omnichannel e arquiteturas escaláveis de alta disponibilidade.",
+  "specialty": {
+    "title": "Especialidade",
+    "description": "Ecossistema Node.js, NestJS e TypeScript (Strict). Atuação em APIs REST resilientes, Clean Architecture, mensageria (Redis/BullMQ) e modelagem relacional (PostgreSQL)."
+  },
+  "contacts": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/AndrewMarques2018"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/andrewmarques2018/"
+    },
+    {
+      "id": "email",
+      "label": "andrewmarques2018@gmail.com",
+      "url": "mailto:andrewmarques2018@gmail.com"
+    }
+  ]
+}

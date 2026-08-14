@@ -1,9 +1,8 @@
 import type { IconType } from 'react-icons';
-import { FaJava } from 'react-icons/fa';
 import {
   SiReact, SiTypescript, SiNodedotjs, SiNextdotjs, SiNestjs,
-  SiPostgresql, SiMysql, SiDocker, SiAmazon, SiFirebase,
-  SiGit, SiFigma, SiPhp, SiLaravel
+  SiPostgresql, SiMysql, SiDocker, SiAmazon, SiGit,
+  SiRedis, SiApachekafka, SiPrisma
 } from 'react-icons/si';
 
 export interface Skill {
@@ -12,35 +11,29 @@ export interface Skill {
 }
 
 export const skillsData: Skill[] = [
-  // --- Core Backend (mais importante) ---
+  // --- Core & Arquitetura ---
+  { name: 'TypeScript (Strict)', icon: SiTypescript },
   { name: 'NestJS', icon: SiNestjs },
   { name: 'Node.js', icon: SiNodedotjs },
-  { name: 'TypeScript', icon: SiTypescript },
 
-  // --- Banco de Dados ---
+  // --- Mensageria & Assincronismo ---
+  { name: 'Redis / BullMQ', icon: SiRedis },
+  { name: 'Kafka', icon: SiApachekafka },
+
+  // --- Banco de Dados & ORM ---
   { name: 'PostgreSQL', icon: SiPostgresql },
+  { name: 'Prisma ORM', icon: SiPrisma },
   { name: 'MySQL', icon: SiMysql },
 
-  // --- Arquitetura / Infra ---
+  // --- Infraestrutura & Cloud ---
   { name: 'Docker', icon: SiDocker },
   { name: 'AWS', icon: SiAmazon },
 
-  // --- Frontend (secundário estratégico) ---
+  // --- Frontend (Visão de Produto) ---
   { name: 'Next.js', icon: SiNextdotjs },
   { name: 'React', icon: SiReact },
-
-  // --- Mobile ---
   { name: 'React Native', icon: SiReact },
 
-  // --- Integrações / BaaS ---
-  { name: 'Firebase', icon: SiFirebase },
-
-  // --- Secundárias ---
-  { name: 'Java', icon: FaJava },
-  { name: 'PHP', icon: SiPhp },
-  { name: 'Laravel', icon: SiLaravel },
-
-  // --- Ferramentas ---
-  { name: 'Git', icon: SiGit },
-  { name: 'Figma', icon: SiFigma },
+  // --- Versionamento ---
+  { name: 'Git / CI-CD', icon: SiGit }
 ];

@@ -6,18 +6,23 @@ export interface Course {
 
 export const coursesData: Course[] = [
   {
+    title: 'Engenharia de Software (Graduação)',
+    institution: 'Universidade UniAteneu',
+    year: 'Em andamento'
+  },
+  {
     title: 'Engenharia de Plataformas e DevOps',
     institution: 'Cesar School (72h)',
-    year: '2023'
+    year: '2025'
   },
   {
-    title: 'Desenvolvimento Backend com Java e APIs REST (Spring Boot)',
-    institution: 'DIO (Santander Bootcamp)',
-    year: '2022'
-  },
-  {
-    title: 'Desenvolvimento Web com JavaScript, TypeScript e Node.js',
-    institution: 'Udemy (85h)',
+    title: 'Bancos de Dados Relacionais & Arquitetura',
+    institution: 'Udemy (40h)',
     year: '2024'
+  },
+  {
+    title: 'Métodos Ágeis (Scrum e Kanban)',
+    institution: 'Cesar School',
+    year: '2025'
   }
 ];
