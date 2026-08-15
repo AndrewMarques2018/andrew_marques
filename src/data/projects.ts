@@ -8,9 +8,9 @@ export const projectsData: Project[] = [
       "Middleware B2B Event-Driven para conciliação de vendas, logística e pagamentos em alta disponibilidade.",
     description:
       "Aplicação avançada de integração atuando como ponte resiliente entre múltiplos canais de venda (Mercado Livre, Amazon, Magalu, IUGU, Kommo, Mandaê) e o ERP Bling. Desenvolvida sob o padrão Clean Architecture e Arquitetura Hexagonal, a plataforma captura webhooks, aplica Anti-Corruption Layers (Mappers) para purificar payloads em contratos universais e orquestra fluxos transacionais complexos sem intervenção humana, automatizando 100% da operação.",
-    coverImage: "/projects/petskin/cover.png", // Sugestão: adicione uma imagem ou logo representativo
+    coverImage: "/projects/middleware-petskin/cover.jpeg", // Sugestão: adicione uma imagem ou logo representativo
     gallery: [
-      // { type: "image", path: "/projects/petskin/dashboard-exemplo.png" }
+      { type: "image", path: "/projects/middleware-petskin/home.png" }
     ],
     stack: [
       "NestJS",
@@ -27,7 +27,7 @@ export const projectsData: Project[] = [
     challenges:
       "O maior desafio foi garantir consistência absoluta em cenários de alta concorrência e instabilidade de APIs terceiras. Implementei um motor de Idempotência Dupla (banco e ERP) para prevenir duplicidade de faturamento e condições de corrida. O roteamento foi otimizado em O(1) via Provider Registry dinâmico. Para resiliência, estruturei Dead Letter Queues (DLQ) com backoff exponencial via BullMQ, alertas críticos no Slack via Fail-Fast e rastreabilidade total (Event Sourcing) persistida no PostgreSQL.",
     links: {
-      live: "https://middlewarepetskin.up.railway.app/audit",
+      live: "",
       github: "", // Mantido privado conforme NDA comercial
     },
   },
@@ -40,6 +40,8 @@ export const projectsData: Project[] = [
       "EcoMap é uma aplicação fullstack desenvolvida com foco em impacto social, fundamentada na ecofilosofia de Rousseau. Desenvolvida em colaboração com uma equipe acadêmica de 6 pessoas na UniAteneu, a plataforma consolida a localização de ecopontos e educação sobre descarte consciente. A arquitetura foi projetada de forma modular, separando contextos claros (autenticação, gestão de usuários, denúncias e ranking) para entregar um MVP coeso e alinhado às regras de negócio da instituição.",
     coverImage: "/projects/eco-map/hero.jpeg",
     gallery: [
+      { type: "image", path: "/projects/eco-map/home_pc.jpeg" },
+      { type: "image", path: "/projects/eco-map/mapa_pc.jpeg" },
       { type: "image", path: "/projects/eco-map/home.jpeg" },
       { type: "image", path: "/projects/eco-map/mapa.jpeg" },
       { type: "image", path: "/projects/eco-map/guia.jpeg" },
@@ -187,15 +189,17 @@ export const projectsData: Project[] = [
     }
   },
   {
-    id: "petskin-report-engine",
-    title: "Petskin Dynamic Report Engine (ETL em Memória)",
+    id: "conciliation-report",
+    title: "Conciliador de Relatórios",
     shortDescription:
       "Pipeline ETL em memória baseado em Schema-Driven Design para consolidação de transações, resolução de conflitos e geração de métricas de BI.",
     description:
       "Motor analítico de processamento e conciliação de dados transacionais multiplataforma desenvolvido em TypeScript puro. O sistema atua como um pipeline ETL em memória, ingerindo relatórios não estruturados e heterogêneos (CSV/XLSX), tratando inconsistências de entidades via Data Coalescing e achatando relacionamentos complexos (1:N) para fornecer planilhas consolidadas e métricas analíticas para equipes de estratégia e negócios.",
-    coverImage: "/projects/petskin-reports/cover.png",
+    coverImage: "/projects/conciliador-relatorios/cover.png",
     gallery: [
-      // { type: "image", path: "/projects/petskin-reports/dashboard.png" }
+      { type: "image", path: "/projects/conciliador-relatorios/home.png" },
+      { type: "image", path: "/projects/conciliador-relatorios/conciliacao.png" },
+      { type: "image", path: "/projects/conciliador-relatorios/config.png" },
     ],
     stack: [
       "TypeScript (Strict)",

@@ -1,0 +1,18 @@
+<svg width="800" height="400" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fundo idêntico à sua paleta -->
+  <rect width="800" height="400" fill="#20272F"/>
+  
+  <!-- Título principal -->
+  <text x="400" y="160" font-family="Inter, sans-serif" font-size="44" fill="#F9FAFB" text-anchor="middle" font-weight="bold">Conciliador de</text>
+  <text x="400" y="210" font-family="Inter, sans-serif" font-size="44" fill="#FBBF24" text-anchor="middle" font-weight="bold">Relatórios</text>
+  
+  <!-- Divisor Amarelo (Estilo UI) -->
+  <line x1="300" y1="240" x2="500" y2="240" stroke="#FBBF24" stroke-width="3" />
+  
+  <!-- Stack Tecnológica -->
+  <text x="400" y="280" font-family="Inter, sans-serif" font-size="18" fill="#D1D5DB" text-anchor="middle">Pipeline ETL | Node.js | Schema-Driven</text>
+  
+  <!-- Badge Arquitetural (Inspirado no design do seu botão/card) -->
+  <rect x="280" y="310" width="240" height="40" rx="6" fill="transparent" stroke="#FBBF24" stroke-width="2" />
+  <text x="400" y="337" font-family="Inter, sans-serif" font-size="14" fill="#FBBF24" text-anchor="middle" letter-spacing="1">ARQUITETURA DE SISTEMAS</text>
+</svg>
