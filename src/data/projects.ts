@@ -1,5 +1,4 @@
 import type { Project } from "../types/project";
-
 export const projectsData: Project[] = [
   {
     id: "middleware-petskin",
@@ -7,7 +6,7 @@ export const projectsData: Project[] = [
     shortDescription:
       "Middleware B2B Event-Driven para conciliação de vendas, logística e pagamentos em alta disponibilidade.",
     description:
-      "Aplicação avançada de integração atuando como ponte resiliente entre múltiplos canais de venda (Mercado Livre, Amazon, Magalu, IUGU, Kommo, Mandaê) e o ERP Bling. Desenvolvida sob o padrão Clean Architecture e Arquitetura Hexagonal, a plataforma captura webhooks, aplica Anti-Corruption Layers (Mappers) para purificar payloads em contratos universais e orquestra fluxos transacionais complexos sem intervenção humana, automatizando 100% da operação.",
+      "Aplicação avançada de integração atuando como ponte resiliente entre múltiplos canais de venda (Mercado Livre, Amazon, Magalu, IUGU, Kommo, Mandaê) e o ERP Bling. Desenvolvida sob o padrão Clean Architecture e Arquitetura Hexagonal, a plataforma captura webhooks, aplica Anti-Corruption Layers (Mappers) para purificar payloads em contratos universais e orquestra fluxos transacionais complexos, automatizando a conciliação de ponta a ponta sem intervenção manual.",
     coverImage: "/projects/middleware-petskin/cover.jpeg", // Sugestão: adicione uma imagem ou logo representativo
     gallery: [
       { type: "image", path: "/projects/middleware-petskin/home.png" }
@@ -25,7 +24,7 @@ export const projectsData: Project[] = [
     period: "2026",
     myRole: "Engenheiro de Software Especialista",
     challenges:
-      "O maior desafio foi garantir consistência absoluta em cenários de alta concorrência e instabilidade de APIs terceiras. Implementei um motor de Idempotência Dupla (banco e ERP) para prevenir duplicidade de faturamento e condições de corrida. O roteamento foi otimizado em O(1) via Provider Registry dinâmico. Para resiliência, estruturei Dead Letter Queues (DLQ) com backoff exponencial via BullMQ, alertas críticos no Slack via Fail-Fast e rastreabilidade total (Event Sourcing) persistida no PostgreSQL.",
+      "O maior desafio foi garantir consistência em cenários de alta concorrência e instabilidade de APIs terceiras. Implementei um motor de Idempotência Dupla (banco e ERP) para prevenir duplicidade de faturamento e condições de corrida. O roteamento foi otimizado em O(1) via Provider Registry dinâmico. Para resiliência, estruturei Dead Letter Queues (DLQ) com backoff exponencial via BullMQ, alertas críticos no Slack via Fail-Fast e rastreabilidade total (Event Sourcing) persistida no PostgreSQL.",
     links: {
       live: "",
       github: "", // Mantido privado conforme NDA comercial
@@ -37,7 +36,7 @@ export const projectsData: Project[] = [
     shortDescription:
       "MVP de plataforma baseada na ecofilosofia de Rousseau, com backend modular em NestJS focado em modelagem de domínio.",
     description:
-      "EcoMap é uma aplicação fullstack desenvolvida com foco em impacto social, fundamentada na ecofilosofia de Rousseau. Desenvolvida em colaboração com uma equipe acadêmica de 6 pessoas na UniAteneu, a plataforma consolida a localização de ecopontos e educação sobre descarte consciente. A arquitetura foi projetada de forma modular, separando contextos claros (autenticação, gestão de usuários, denúncias e ranking) para entregar um MVP coeso e alinhado às regras de negócio da instituição.",
+      "EcoMap é uma aplicação fullstack desenvolvida com foco em impacto social, fundamentada na ecofilosofia de Rousseau. Desenvolvida em colaboração com uma equipe acadêmica de 6 pessoas na UniAteneu, a plataforma mapeia mais de 100 pontos de coleta de resíduos em Fortaleza e reúne educação sobre descarte consciente. A arquitetura foi projetada de forma modular, separando contextos claros (autenticação, gestão de usuários, denúncias e ranking) para entregar um MVP coeso e alinhado às regras de negócio da instituição.",
     coverImage: "/projects/eco-map/hero.jpeg",
     gallery: [
       { type: "image", path: "/projects/eco-map/home_pc.jpeg" },
@@ -120,7 +119,7 @@ export const projectsData: Project[] = [
     period: "2023",
     myRole: "Engenheiro de Software Mobile / Líder Técnico",
     challenges:
-      "O desafio arquitetural central foi desenhar um mecanismo offline-first 100% confiável para prevenir perda de dados governamentais ou envio duplicado. Implementei um motor de renderização dinâmica de formulários capaz de interpretar árvores complexas de JSON geradas pelo BPM. Desenhei também a fila de sincronização em background, que atua resolvendo conflitos de estado e garantindo que o payload final seja despachado de forma íntegra e sequencial assim que a conexão fosse detectada.",
+      "O desafio arquitetural central foi desenhar um mecanismo offline-first confiável para prevenir perda de dados governamentais ou envio duplicado. Implementei um motor de renderização dinâmica de formulários capaz de interpretar árvores complexas de JSON geradas pelo BPM. Desenhei também a fila de sincronização em background, que atua resolvendo conflitos de estado e garantindo que o payload final seja despachado de forma íntegra e sequencial assim que a conexão fosse detectada.",
     links: {
       live: "",
       github: ""

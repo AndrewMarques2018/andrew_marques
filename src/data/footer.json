@@ -1,8 +1,8 @@
 {
-  "about": "Engenheiro de Software com foco em sistemas distribuídos, integrações omnichannel e arquiteturas escaláveis de alta disponibilidade.",
+  "about": "Software Engineer focado em sistemas distribuídos, integrações críticas e arquiteturas escaláveis de alta disponibilidade, com abordagem orientada a resolver problemas reais de negócio através de software.",
   "specialty": {
     "title": "Especialidade",
-    "description": "Ecossistema Node.js, NestJS e TypeScript (Strict). Atuação em APIs REST resilientes, Clean Architecture, mensageria (Redis/BullMQ) e modelagem relacional (PostgreSQL)."
+    "description": "Ecossistema Node.js, NestJS e TypeScript (Strict). Atuação em APIs REST resilientes, Clean Architecture, mensageria (Redis/BullMQ), modelagem relacional (PostgreSQL) e testes automatizados (Jest)."
   },
   "contacts": [
     {

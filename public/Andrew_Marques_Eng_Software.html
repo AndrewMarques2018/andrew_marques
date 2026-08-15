@@ -1,12 +1,10 @@
 <!doctype html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andrew Marques - Software Engineer</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
   <style>
     :root {
       --bg-dark: #20272f;
@@ -15,11 +13,9 @@
       --text-highlight: #eaeff2;
       --primary: #55c6c1;
     }
-
     * {
       box-sizing: border-box;
     }
-
     body {
       font-family: 'Inter', sans-serif;
       margin: 0;
@@ -27,7 +23,6 @@
       color: var(--text-main);
       line-height: 1.6;
     }
-
     .resume-container {
       max-width: 900px;
       margin: 40px auto;
@@ -36,20 +31,17 @@
       border-radius: 8px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
-
     .header {
       border-bottom: 2px solid rgba(85, 198, 193, 0.2);
       padding-bottom: 20px;
       margin-bottom: 30px;
     }
-
     .name {
       font-size: 32px;
       font-weight: 700;
       color: var(--primary);
       letter-spacing: -0.5px;
     }
-
     .title {
       font-size: 16px;
       color: var(--text-highlight);
@@ -57,7 +49,6 @@
       margin-top: 4px;
       font-family: monospace;
     }
-
     .contact {
       font-size: 13px;
       margin-top: 12px;
@@ -65,27 +56,42 @@
       flex-wrap: wrap;
       gap: 15px;
     }
-
     .contact span {
       display: flex;
       align-items: center;
       gap: 5px;
     }
-
     .contact a {
       color: var(--text-main);
       text-decoration: none;
       transition: color 0.2s;
     }
-
     .contact a:hover {
       color: var(--primary);
     }
-
+    .contact-links {
+      font-size: 13px;
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .contact-links span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .contact-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-links a:hover {
+      color: var(--primary);
+    }
     .section {
       margin-bottom: 35px;
     }
-
     .section-title {
       font-size: 14px;
       text-transform: uppercase;
@@ -97,40 +103,33 @@
       align-items: center;
       gap: 10px;
     }
-
     .section-title::after {
       content: "";
       flex: 1;
       height: 1px;
       background-color: rgba(85, 198, 193, 0.2);
     }
-
     .summary {
       font-size: 14px;
       text-align: justify;
     }
-
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 20px;
     }
-
     .skill-category {
       font-size: 13px;
     }
-
     .skill-category strong {
       display: block;
       color: var(--text-highlight);
       margin-bottom: 6px;
       font-size: 14px;
     }
-
     .job {
       margin-bottom: 25px;
     }
-
     .job-header {
       display: flex;
       justify-content: space-between;
@@ -138,45 +137,37 @@
       margin-bottom: 8px;
       flex-wrap: wrap;
     }
-
     .job-title {
       font-size: 16px;
       font-weight: 700;
       color: var(--text-highlight);
     }
-
     .job-company {
       font-size: 14px;
       color: var(--primary);
       font-weight: 600;
     }
-
     .job-date {
       font-size: 13px;
       color: #88929b;
       font-family: monospace;
     }
-
     ul.job-details {
       padding-left: 20px;
       margin: 0;
       font-size: 13.5px;
     }
-
     ul.job-details li {
       margin-bottom: 8px;
     }
-
     ul.job-details li strong {
       color: var(--text-highlight);
     }
-
     @media print {
       body {
         background-color: #ffffff;
         color: #333333;
       }
-
       .resume-container {
         box-shadow: none;
         margin: 0;
@@ -185,41 +176,33 @@
         max-width: 100%;
         background-color: transparent;
       }
-
       .name {
         color: #1a1a1a;
       }
-
       .title {
         color: #555555;
       }
-
-      .contact a {
+      .contact a,
+      .contact-links a {
         color: #333333;
       }
-
       .section-title {
         color: #1a1a1a;
       }
-
       .section-title::after {
         background-color: #dddddd;
       }
-
       .job-title,
       .skill-category strong,
       ul.job-details li strong {
         color: #1a1a1a;
       }
-
       .job-company {
         color: #444444;
       }
-
       .job-date {
         color: #666666;
       }
-
       .section,
       .job {
         page-break-inside: avoid;
@@ -227,11 +210,8 @@
     }
   </style>
 </head>
-
 <body>
-
   <div class="resume-container">
-
     <!-- HEADER -->
     <header class="header">
       <div class="name">Andrew Marques</div>
@@ -242,23 +222,30 @@
         <span><a href="tel:+5585991745968">(85) 99174-5968</a></span>
         <span>•</span>
         <span><a href="mailto:andrewmarques2018@gmail.com">andrewmarques2018@gmail.com</a></span>
-        <span>•</span>
+      </div>
+      <div class="contact-links">
         <span><a href="https://linkedin.com/in/andrewmarques2018"
             target="_blank">linkedin.com/in/andrewmarques2018</a></span>
+        <span>•</span>
+        <span><a href="https://github.com/AndrewMarques2018"
+            target="_blank">github.com/AndrewMarques2018</a></span>
+        <span>•</span>
+        <span><a href="https://andrewmarques2018.netlify.app/"
+            target="_blank">andrewmarques2018.netlify.app</a></span>
       </div>
     </header>
-
     <!-- RESUMO -->
     <section class="section">
       <h2 class="section-title">Sobre Mim</h2>
       <div class="summary">
-        Engenheiro de Software especialista no ecossistema TypeScript e NestJS, focado em Clean Architecture,
-        Domain-Driven Design (DDD) e Event-Driven Architecture. Atuo no desenho e desenvolvimento de sistemas
-        distribuídos, orquestração omnichannel, mensageria e integrações B2B de missão crítica, garantindo resiliência,
-        segurança e alta disponibilidade nas operações.
+        Software Engineer focado em transformar processos complexos de negócio em sistemas sustentáveis, escaláveis
+        e integráveis. Atuação no ecossistema TypeScript, Node.js e NestJS, com experiência prática em arquitetura de
+        sistemas distribuídos, Clean Architecture, DDD e Event-Driven Architecture aplicadas a integrações críticas —
+        ERPs, marketplaces, plataformas financeiras e sistemas governamentais. Abordagem orientada a entender o
+        problema de negócio antes da implementação, priorizando resiliência, consistência de dados, segurança e
+        capacidade de evolução do sistema no longo prazo.
       </div>
     </section>
-
     <!-- STACK TÉCNICA -->
     <section class="section">
       <h2 class="section-title">Competências Core</h2>
@@ -284,16 +271,19 @@
           Docker, AWS, Railway, Linux (Pop!_OS), Git/CI-CD.
         </div>
         <div class="skill-category">
+          <strong>Qualidade & Observabilidade</strong>
+          Testes unitários com Jest, logging estruturado e monitoramento aplicados em projeto de integração com ERP
+          Protheus.
+        </div>
+        <div class="skill-category">
           <strong>Visão de Produto (Frontend)</strong>
           Next.js, React, React Native, SCSS, TailwindCSS.
         </div>
       </div>
     </section>
-
     <!-- EXPERIÊNCIA PROFISSIONAL -->
     <section class="section">
       <h2 class="section-title">Experiência Profissional</h2>
-
       <div class="job">
         <div class="job-header">
           <div>
@@ -303,38 +293,41 @@
           <span class="job-date">06/2026 – Presente</span>
         </div>
         <ul class="job-details">
-          <li><strong>Orquestrador Omnichannel:</strong> Arquitetou um Middleware Event-Driven em NestJS e TypeScript,
-            automatizando 100% da conciliação logística e de vendas entre múltiplos gateways (Mercado Livre, Amazon,
-            IUGU) e o ERP Bling.</li>
-          <li><strong>Resiliência e Assincronismo:</strong> Implementação de processamento assíncrono com mensageria via
-            Redis e BullMQ, configurando políticas de backoff exponencial e Dead Letter Queues (DLQ).</li>
-          <li><strong>Integridade Transacional:</strong> Assegurou integridade em cenários de alta concorrência
-            estruturando um motor de dupla validação de idempotência (Banco de Dados + ERP).</li>
+          <li><strong>Arquitetei</strong> um middleware event-driven em NestJS e TypeScript que elimina a conciliação
+            manual entre múltiplos canais de venda (Mercado Livre, Amazon, IUGU) e o ERP Bling, reduzindo as falhas de
+            sincronização a um nível residual.</li>
+          <li><strong>Implementei</strong> processamento assíncrono com Redis e BullMQ, incluindo políticas de backoff
+            exponencial e Dead Letter Queues (DLQ), permitindo reprocessamento automático de eventos com falha sem
+            intervenção manual.</li>
+          <li><strong>Desenvolvi</strong> um motor de dupla validação de idempotência (banco de dados + ERP) para
+            assegurar integridade transacional em cenários de alta concorrência entre plataformas financeiras e o
+            ERP.</li>
         </ul>
       </div>
-
       <div class="job">
         <div class="job-header">
           <div>
             <span class="job-title">Arquiteto de Software & Tech Lead</span>
-            <span class="job-company"> — Consultoria B2B / Projetos Independentes</span>
+            <span class="job-company"> — Consultoria B2B / Projetos Independentes (freelancer/PJ, em paralelo à
+              atuação CLT)</span>
           </div>
           <span class="job-date">01/2024 – Presente</span>
         </div>
         <ul class="job-details">
-          <li><strong>SincroOne (IPaaS Multi-Tenant):</strong> Desenho arquitetural de middleware de missão crítica.
-            Aplicação do Padrão Saga para consistência eventual e prevenção de condições de corrida (Distributed Lock).
-          </li>
-          <li><strong>Dynamic Report Engine:</strong> Desenvolvimento de pipeline ETL em memória (TypeScript) baseado em
-            Schema-driven design para aplicar Data Coalescing e extrair métricas estratégicas de negócio (LTV, Churn).
-          </li>
-          <li><strong>EcoMap:</strong> Liderou tecnicamente uma equipe de 6 pessoas na entrega de uma plataforma
-            fundamentada na ecofilosofia de Rousseau, modelando contextos claros e integrações isoladas em NestJS.</li>
-          <li><strong>SouJus (Plataforma SaaS):</strong> Engenharia de backend serverless e automação de pagamentos
-            (Mercado Pago), orquestrando webhooks e gerando contratos jurídicos dinâmicos.</li>
+          <li><strong>SincroOne (IPaaS Multi-Tenant):</strong> desenhei a arquitetura de um middleware de missão
+            crítica com mais de 50 endpoints, aplicando o Padrão Saga e Distributed Lock para garantir consistência
+            eventual e prevenir condições de corrida.</li>
+          <li><strong>Dynamic Report Engine:</strong> construí um pipeline ETL em memória (TypeScript), orientado a
+            schema, para consolidar relatórios de múltiplas fontes e extrair métricas estratégicas de negócio (LTV,
+            Churn).</li>
+          <li><strong>EcoMap:</strong> liderei tecnicamente uma equipe de 6 pessoas na entrega de uma plataforma que
+            mapeia mais de 100 pontos de coleta de resíduos em Fortaleza, com geolocalização e integração ao Google
+            Maps, modelando contextos isolados em NestJS.</li>
+          <li><strong>SouJus (Plataforma SaaS):</strong> desenvolvi backend serverless com automação de pagamentos
+            (Mercado Pago), orquestrando webhooks e geração dinâmica de contratos jurídicos, substituindo um processo
+            até então inteiramente manual.</li>
         </ul>
       </div>
-
       <div class="job">
         <div class="job-header">
           <div>
@@ -344,16 +337,16 @@
           <span class="job-date">12/2022 – 05/2026</span>
         </div>
         <ul class="job-details">
-          <li><strong>Migração Arquitetural:</strong> Liderou a atualização de ambientes legados Lecom da versão 5.30
-            para 5.60, assegurando a integridade de dados e estabilidade de operação para os clientes.</li>
-          <li><strong>Pioneirismo Tecnológico:</strong> Inseriu o ecossistema TypeScript e React Native na empresa,
-            sendo o responsável técnico pelo app Visa Mobi (offline-first) utilizado em inspeções em campo.</li>
-          <li><strong>Sistemas Governamentais:</strong> Construiu fluxos complexos de automação (BPM) integrados a robôs
-            em Java e à plataforma Gov.br, otimizando o processamento de alto volume de dados transacionais.</li>
+          <li><strong>Liderei</strong> a migração dos ambientes legados Lecom da versão 5.30 para 5.60, assegurando a
+            integridade de dados e a continuidade operacional para os clientes atendidos.</li>
+          <li><strong>Introduzi</strong> o ecossistema TypeScript e React Native na empresa, atuando como responsável
+            técnico pelo app Visa Mobi (offline-first), usado por fiscais em inspeções de campo sem conexão à
+            internet.</li>
+          <li><strong>Construí</strong> fluxos de automação (BPM) integrados a robôs em Java e à plataforma Gov.br,
+            processando mais de 200 mil solicitações em um único mês em um dos sistemas atendidos.</li>
         </ul>
       </div>
     </section>
-
     <!-- FORMAÇÃO E CURSOS -->
     <section class="section">
       <h2 class="section-title">Formação e Qualificações</h2>
@@ -364,8 +357,14 @@
         <li><strong>Bancos de Dados Relacionais & Arquitetura</strong> — Udemy (40h)</li>
       </ul>
     </section>
-
+    <!-- IDIOMAS -->
+    <section class="section">
+      <h2 class="section-title">Idiomas</h2>
+      <ul class="job-details" style="list-style-type: none; padding-left: 0;">
+        <li><strong>Português</strong> — Nativo</li>
+        <li><strong>Inglês</strong> — Básico, com leitura técnica avançada (documentação, código e artigos)</li>
+      </ul>
+    </section>
   </div>
 </body>
-
 </html>
