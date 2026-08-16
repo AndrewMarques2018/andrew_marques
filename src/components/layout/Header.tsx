@@ -80,7 +80,7 @@ const Header = () => {
             </a>
 
             <a
-              href="/Andrew Marques - Engenheiro de Software.pdf"
+              href="/Andrew_Marques_Engenheiro_Software.pdf"
               download
               className={styles.downloadIcon}
               onClick={closeMenu}
