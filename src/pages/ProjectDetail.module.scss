@@ -97,6 +97,59 @@
   }
 }
 
+.flow {
+  list-style: none;
+  counter-reset: etapa;
+  padding-left: 0;
+
+  li {
+    counter-increment: etapa;
+    position: relative;
+    padding: 0 0 theme.$spacing-lg 3rem;
+    font-size: 12pt;
+    line-height: 1.7;
+
+    &::before {
+      content: counter(etapa);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background-color: rgba(theme.$color-primary, 0.1);
+      color: theme.$color-primary;
+    }
+
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 1rem;
+      top: 2.25rem;
+      bottom: 0.25rem;
+      width: 1px;
+      background-color: rgba(theme.$color-primary, 0.4);
+    }
+  }
+}
+
+.descriptionSection .measurement {
+  margin-top: theme.$spacing-md;
+}
+
+.descriptionSection .privateCode {
+  margin-top: theme.$spacing-xl;
+  padding: theme.$spacing-md theme.$spacing-lg;
+  border-left: 3px solid theme.$color-primary;
+  background-color: theme.$color-background-light;
+
+  a {
+    color: theme.$color-primary;
+  }
+}
+
 .sidebar {
   background-color: theme.$color-background-light;
   padding: theme.$spacing-lg;

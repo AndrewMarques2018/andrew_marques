@@ -27,6 +27,17 @@ export const projectsData: Project[] = [
       "Pedidos com falha são corrigidos e reprocessados a partir da etapa em que pararam, inclusive pelo celular.",
       "Cada etapa do pedido fica registrada em logs de auditoria."
     ],
+    flow: [
+      "A operação move a venda no CRM.",
+      "O middleware gera o link de pagamento já preenchido e o envia ao cliente.",
+      "O webhook de pagamento confirma a cobrança.",
+      "O pedido é registrado no Bling ERP, com verificação de duplicidade no banco e no ERP.",
+      "A logística é acionada e a entrega passa a ser acompanhada.",
+      "Se uma etapa falha, o sistema tenta de novo. Se ainda assim não resolver, a operação corrige os dados na tela de erros e retoma do ponto em que parou."
+    ],
+    measurement:
+      "estimativa do trabalho manual anterior por venda: 5 minutos de cadastro, 5 de fatura e 10 de registro no ERP. Hoje a operação só move a venda no CRM, o que leva cerca de 3 segundos.",
+    privateCode: true,
     stack: [
       "NestJS",
       "TypeScript",
@@ -64,6 +75,9 @@ export const projectsData: Project[] = [
       "Funções de quatro plataformas reunidas em um só fluxo.",
       "Vendas integradas automaticamente ao ERP e ao CRM."
     ],
+    measurement:
+      "testes de carga com k6 e Playwright, repetidos no mesmo tipo de cenário antes e depois dos ajustes. São resultados de teste, não de produção.",
+    privateCode: true,
     stack: [
       "Next.js",
       "React",
@@ -88,7 +102,7 @@ export const projectsData: Project[] = [
     shortDescription:
       "SaaS multiempresa em NestJS e Next.js que une vendas, estoque, produção, finanças e uma vitrine personalizável. Em desenvolvimento.",
     description:
-      "Mavix é um projeto próprio de gestão empresarial para diferentes segmentos. A primeira edição, Mavix Print, atende empresas de impressão 3D: organiza estoque, compras, vendas, clientes e finanças, calcula preços sugeridos a partir da composição dos produtos e acompanha impressoras, filas de impressão e filamentos. Cada empresa publica produtos e serviços em uma vitrine personalizável, com marca, coleções em destaque, categorias, variações e carrinho, e os pedidos da vitrine entram direto na gestão de vendas. O plano inclui conexões com e-commerces, marketplaces, serviços fiscais, instituições financeiras e logística. O lançamento está previsto para abril de 2027.",
+      "Mavix é um projeto próprio de gestão empresarial. A primeira edição, Mavix Print, atende empresas de impressão 3D e reúne estoque, compras, vendas, produção e finanças. Cada empresa também tem uma vitrine personalizável de produtos e serviços, e os pedidos entram direto na gestão. O lançamento está previsto para abril de 2027.",
     coverImage: "/projects/mavix/cover.jpg",
     gallery: [
       { type: "image", path: "/projects/mavix/painel-gestor.jpg", alt: "Painel do gestor do Mavix, com vendas, itens para imprimir e resultado financeiro, em ambiente de teste" },
@@ -105,10 +119,10 @@ export const projectsData: Project[] = [
     ],
     resultsTitle: "O que já funciona",
     results: [
-      "Vitrine personalizável de produtos e serviços para cada empresa, integrada aos pedidos.",
-      "Fila de produção que separa os componentes de cada produto e considera o que já existe em estoque.",
-      "Visão do gestor com recebimentos, valores a receber, custos e resultado.",
-      "Painel interno com métricas da API, do PostgreSQL, do Redis e das filas, além de auditoria e backups."
+      "Vitrine personalizável por empresa, integrada aos pedidos.",
+      "Fila de produção que considera o estoque disponível.",
+      "Visão financeira com recebimentos, custos e resultado.",
+      "Painel interno com métricas, auditoria e backups."
     ],
     stack: [
       "NestJS",
@@ -128,7 +142,8 @@ export const projectsData: Project[] = [
     period: "Em desenvolvimento (previsão: abr/2027)",
     myRole: "Criador e Engenheiro de Software",
     challenges:
-      "O sistema é um monólito modular multi-tenant: várias empresas usam a mesma aplicação, cada uma com o próprio endereço de acesso, e os dados de uma nunca podem aparecer para outra. Por isso, os testes unitários, de integração e E2E cobrem o isolamento entre empresas, as regras financeiras e a concorrência. A vitrine usa SSR com cache e revalidação. O GitHub Actions roda checagem de tipos, lint e testes, e o monitoramento usa Sentry e Grafana. A conta permite ver os dispositivos conectados e encerrar sessões.",
+      "Várias empresas usam a mesma aplicação, e os dados de uma nunca podem aparecer para outra. Por isso, os testes unitários, de integração e E2E cobrem o isolamento entre empresas, as regras financeiras e a concorrência. O GitHub Actions roda tipos, lint e testes, e o monitoramento usa Sentry e Grafana.",
+    privateCode: true,
     links: {},
   },
   {
@@ -157,6 +172,7 @@ export const projectsData: Project[] = [
     myRole: "Líder Técnico e Desenvolvedor Mobile",
     challenges:
       "O aplicativo não podia perder dados nem enviar a mesma inspeção duas vezes. Defini a estratégia offline-first, com uma fila que envia os dados em ordem quando há conexão. Os formulários são montados dinamicamente a partir do JSON gerado pelo BPM. Também treinei desenvolvedores durante o projeto.",
+    privateCode: true,
     links: {},
   },
   {
@@ -184,6 +200,7 @@ export const projectsData: Project[] = [
     myRole: "Desenvolvedor Full Stack (Freelancer)",
     challenges:
       "O centro do projeto é o motor de modelos, que aceita variáveis, condições e fórmulas para montar cada petição. Nos pagamentos, os webhooks do Mercado Pago atualizam a assinatura e liberam o acesso automaticamente após a confirmação do Pix ou do cartão.",
+    privateCode: true,
     links: {},
   },
   {
@@ -268,6 +285,7 @@ export const projectsData: Project[] = [
     myRole: "Desenvolvedor Mobile (Freelancer)",
     challenges:
       "O conteúdo é o principal ativo do cliente, então implementei bloqueios nativos de captura de tela e cópia compatíveis com Android e iOS. A comunicação com a API, feita com Axios, trata falhas de rede.",
+    privateCode: true,
     links: {
       live: "https://tecnicosdecelular.com.br/tabela-plus/",
     }
@@ -276,9 +294,9 @@ export const projectsData: Project[] = [
     id: "configwave",
     title: "ConfigWave: painel de configurações",
     shortDescription:
-      "Projeto de estudo em Vue 3 e TypeScript com tema claro e escuro, cache de requisições e código público.",
+      "Projeto de estudo em Vue 3 e TypeScript com tema claro e escuro e cache de requisições.",
     description:
-      "Painel de configurações com tema claro e escuro, preferências salvas no navegador e componentes documentados no Storybook. O código está disponível no GitHub.",
+      "Painel de configurações com tema claro e escuro, preferências salvas no navegador e componentes documentados no Storybook.",
     coverImage: "/projects/configwave/cover.png",
     gallery: [
       { type: "image", path: "/projects/configwave/ConfigPage.png", alt: "Página de configurações do ConfigWave" },
@@ -299,7 +317,6 @@ export const projectsData: Project[] = [
       "Usei TanStack Query para guardar respostas em cache e evitar requisições repetidas, e composables próprios para alternar e salvar o tema. Os componentes foram criados de forma isolada no Storybook, separados das regras da aplicação.",
     links: {
       live: "https://sgbr.netlify.app/",
-      github: "https://github.com/AndrewMarques2018/sgbr",
     }
   },
 ];

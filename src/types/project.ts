@@ -13,6 +13,9 @@ export interface Project {
   gallery: ProjectMedia[]; // Galeria para a página de detalhes
   results?: string[]; // Resultados do projeto, quando houver
   resultsTitle?: string; // Título da lista acima (padrão: "Resultados")
+  flow?: string[]; // Etapas de funcionamento, em ordem
+  measurement?: string; // Como os resultados foram medidos
+  privateCode?: boolean; // Mostra o aviso de código privado
   stack: string[];
   period: string;
   myRole: string;

@@ -94,16 +94,30 @@ const ProjectDetail = () => {
             <div className={styles.descriptionSection}>
               <h2>Sobre o projeto</h2>
               <p>{project.description}</p>
+              {project.flow && (
+                <>
+                  <h2>Como funciona</h2>
+                  <ol className={styles.flow}>
+                    {project.flow.map(step => <li key={step}>{step}</li>)}
+                  </ol>
+                </>
+              )}
               {project.results && (
                 <>
                   <h2>{project.resultsTitle ?? "Resultados"}</h2>
                   <ul className={styles.results}>
                     {project.results.map(result => <li key={result}>{result}</li>)}
                   </ul>
+                  {project.measurement && <p className={styles.measurement}><strong>Como foi medido:</strong> {project.measurement}</p>}
                 </>
               )}
               <h2>Desafios técnicos</h2>
               <p>{project.challenges}</p>
+              {project.privateCode && (
+                <p className={styles.privateCode}>
+                  <strong>Código privado.</strong> O código deste projeto não é público. Em entrevista, posso explicar a arquitetura, as decisões e o tratamento de falhas. <a href="/#contato">Entre em contato</a>.
+                </p>
+              )}
             </div>
             <aside className={styles.sidebar}>
               <h2>Informações</h2>

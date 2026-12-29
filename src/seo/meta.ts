@@ -35,7 +35,7 @@ const person = {
 export const homeMeta: PageMeta = {
   title: 'Andrew Marques | Engenheiro de Software Node.js, NestJS e React',
   description:
-    'Engenheiro de software em Fortaleza, disponível para trabalho remoto. Projetos com Node.js, NestJS, TypeScript, React e Next.js: checkout, integrações com ERP e CRM e SaaS.',
+    'Engenheiro de software com 4 anos de experiência, em Fortaleza e remoto. Node.js, NestJS, TypeScript, React e Next.js: checkout, integrações com ERP e CRM e SaaS.',
   path: '/',
   image: '/og-andrew-marques.png',
   jsonLd: {

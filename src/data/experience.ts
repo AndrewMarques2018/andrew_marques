@@ -34,7 +34,7 @@ export const experienceData: Experience[] = [
     id: "freelancer",
     role: "Desenvolvedor Full Stack e Mobile (Freelancer)",
     company: "SouJus e Tabela Plus",
-    period: "2024 – fev/2025",
+    period: "jan/2024 – fev/2025",
     details: [
       "Desenvolvi individualmente o SouJus, plataforma jurídica em React e Firebase com motor de modelos, assinaturas e pagamentos pelo Mercado Pago.",
       "Desenvolvi o aplicativo Tabela Plus para Android e iOS em React Native, Expo e TypeScript."
