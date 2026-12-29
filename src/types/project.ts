@@ -1,7 +1,7 @@
 export interface ProjectMedia {
   type: 'image' | 'video';
   path: string;
-  alt: string; // Descrição para acessibilidade e buscadores
+  alt?: string; // Descrição para acessibilidade e buscadores (opcional, mas recomendada)
 }
 
 export interface Project {

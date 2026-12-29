@@ -189,7 +189,7 @@ export const projectsData: Project[] = [
     shortDescription:
       "Plataforma em NestJS e Next.js que mapeia mais de 100 pontos de coleta de resíduos em Fortaleza.",
     description:
-      "Projeto acadêmico da UniAteneu que ajuda a população a encontrar pontos de coleta, aprender a descartar resíduos e denunciar irregularidades ambientais. Reúne mapa com filtros por tipo de material, guia de descarte, denúncias e ranking de participação.",
+      "Projeto acadêmico da UniAteneu que ajuda a população a encontrar pontos de coleta, aprender a descartar resíduos e denunciar irregularidades ambientais. Reúne mapa em Leaflet com filtros por tipo de material, rotas abertas no Google Maps, guia de descarte, denúncias e ranking de participação.",
     coverImage: "/projects/eco-map/hero.jpeg",
     gallery: [
       { type: "image", path: "/projects/eco-map/home-desktop.jpg", alt: "Página inicial do EcoMap no computador" },
@@ -203,7 +203,8 @@ export const projectsData: Project[] = [
       "Next.js",
       "TypeScript",
       "PostgreSQL",
-      "Google Maps API",
+      "Leaflet",
+      "Google Maps",
       "Cloudinary"
     ],
     period: "2026",

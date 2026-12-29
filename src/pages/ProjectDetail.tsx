@@ -10,7 +10,8 @@ import { notFoundMeta, projectMeta } from '../seo/meta';
 import NotFound from './NotFound';
 
 // Componente interno para lidar com a lógica de mídia
-const MediaItem = ({ media }: { media: ProjectMedia }) => {
+const MediaItem = ({ media, projectTitle }: { media: ProjectMedia; projectTitle: string }) => {
+  const alt = media.alt ?? `Mídia do projeto ${projectTitle}`;
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -27,7 +28,7 @@ const MediaItem = ({ media }: { media: ProjectMedia }) => {
         <video 
           ref={videoRef}
           src={media.path} 
-          aria-label={media.alt}
+          aria-label={alt}
           preload="metadata"
           loop 
           muted 
@@ -45,7 +46,7 @@ const MediaItem = ({ media }: { media: ProjectMedia }) => {
 
   return (
     <div className={styles.mediaItem}>
-      <img src={media.path} alt={media.alt} />
+      <img src={media.path} alt={alt} />
     </div>
   );
 };
@@ -83,7 +84,7 @@ const ProjectDetail = () => {
         {project.gallery.length > 0 && (
           <div className={styles.gallery}>
             {project.gallery.map((media) => (
-              <MediaItem key={media.path} media={media} />
+              <MediaItem key={media.path} media={media} projectTitle={project.title} />
             ))}
           </div>
         )}
