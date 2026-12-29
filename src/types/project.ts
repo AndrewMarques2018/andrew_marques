@@ -12,6 +12,7 @@ export interface Project {
   coverImage: string; // Imagem principal para o card
   gallery: ProjectMedia[]; // Galeria para a página de detalhes
   results?: string[]; // Resultados do projeto, quando houver
+  resultsTitle?: string; // Título da lista acima (padrão: "Resultados")
   stack: string[];
   period: string;
   myRole: string;

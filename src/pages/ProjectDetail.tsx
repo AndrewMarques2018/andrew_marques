@@ -96,7 +96,7 @@ const ProjectDetail = () => {
               <p>{project.description}</p>
               {project.results && (
                 <>
-                  <h2>Resultados</h2>
+                  <h2>{project.resultsTitle ?? "Resultados"}</h2>
                   <ul className={styles.results}>
                     {project.results.map(result => <li key={result}>{result}</li>)}
                   </ul>

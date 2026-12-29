@@ -15,6 +15,11 @@ export const projectsData: Project[] = [
         type: "image",
         path: "/projects/middleware-petskin/painel-auditoria.jpg",
         alt: "Painel de auditoria do middleware com a lista de faturas, a linha do tempo do pedido e os dados de cada etapa"
+      },
+      {
+        type: "image",
+        path: "/projects/middleware-petskin/correcao-pedido.jpg",
+        alt: "Tela de correção de pedido do middleware, com a linha do tempo e o formulário para corrigir os dados e reprocessar"
       }
     ],
     results: [
@@ -47,9 +52,13 @@ export const projectsData: Project[] = [
     shortDescription:
       "Checkout em Next.js e NestJS integrado à Iugu, que reúne em um só fluxo funções antes divididas entre quatro plataformas.",
     description:
-      "Checkout próprio para as vendas da Petskin, com pagamento por Pix, cartão e boleto. Ele aceita links preenchidos automaticamente a partir do CRM e links fixos com vendedor e comissão pré-cadastrados. As vendas seguem para o ERP e o CRM sem redigitação, e os eventos de compra são enviados à Meta para medir campanhas.",
-    coverImage: "/projects/checkout-petskin/cover.png",
-    gallery: [],
+      "Checkout próprio para as vendas da Petskin, com pagamento por Pix, cartão e boleto. A compra tem três passos (dados, endereço e pagamento), atende pessoa física e jurídica e se adapta ao celular. O checkout aceita links preenchidos automaticamente a partir do CRM e links fixos com vendedor e comissão pré-cadastrados. As vendas seguem para o ERP e o CRM sem redigitação, e os eventos de compra são enviados à Meta para medir campanhas. Um aviso de privacidade permite aceitar ou recusar essa medição.",
+    coverImage: "/projects/checkout-petskin/cover.jpg",
+    gallery: [
+      { type: "image", path: "/projects/checkout-petskin/pagamento-desktop.jpg", alt: "Etapa de pagamento do checkout no computador, com Pix, cartão e boleto" },
+      { type: "image", path: "/projects/checkout-petskin/pagamento-celular.jpg", alt: "Etapa de pagamento do checkout no celular" },
+      { type: "image", path: "/projects/checkout-petskin/dados-desktop.jpg", alt: "Primeira etapa do checkout, com dados de teste e aviso de privacidade" },
+    ],
     results: [
       "Geração do QR Code Pix reduzida de até 14,7 s para cerca de 5 s em testes de carga.",
       "Funções de quatro plataformas reunidas em um só fluxo.",
@@ -75,19 +84,39 @@ export const projectsData: Project[] = [
   },
   {
     id: "mavix",
-    title: "Mavix: SaaS de gestão empresarial",
+    title: "Mavix: SaaS de gestão empresarial com vitrine online",
     shortDescription:
-      "ERP SaaS multiempresa em NestJS e Next.js, com vendas, estoque, produção e finanças. Projeto próprio em desenvolvimento.",
+      "SaaS multiempresa em NestJS e Next.js que une vendas, estoque, produção, finanças e uma vitrine personalizável. Em desenvolvimento.",
     description:
-      "Mavix é um projeto próprio de gestão empresarial para diferentes segmentos, com módulos de vendas, estoque, produção e finanças. O plano inclui conexões com e-commerces, marketplaces, serviços fiscais, instituições financeiras e logística. Está em desenvolvimento, com lançamento previsto para abril de 2027.",
-    coverImage: "/projects/mavix/cover.png",
-    gallery: [],
+      "Mavix é um projeto próprio de gestão empresarial para diferentes segmentos. A primeira edição, Mavix Print, atende empresas de impressão 3D: organiza estoque, compras, vendas, clientes e finanças, calcula preços sugeridos a partir da composição dos produtos e acompanha impressoras, filas de impressão e filamentos. Cada empresa publica produtos e serviços em uma vitrine personalizável, com marca, coleções em destaque, categorias, variações e carrinho, e os pedidos da vitrine entram direto na gestão de vendas. O plano inclui conexões com e-commerces, marketplaces, serviços fiscais, instituições financeiras e logística. O lançamento está previsto para abril de 2027.",
+    coverImage: "/projects/mavix/cover.jpg",
+    gallery: [
+      { type: "image", path: "/projects/mavix/painel-gestor.jpg", alt: "Painel do gestor do Mavix, com vendas, itens para imprimir e resultado financeiro, em ambiente de teste" },
+      { type: "image", path: "/projects/mavix/vitrine.jpg", alt: "Vitrine personalizável do Mavix, com marca da loja, coleção em destaque e produtos" },
+      { type: "image", path: "/projects/mavix/vitrine-produto.jpg", alt: "Página de produto da vitrine, com variação, quantidade e carrinho" },
+      { type: "image", path: "/projects/mavix/pedidos.jpg", alt: "Lista de pedidos do Mavix, com origem na vitrine ou manual, situação e pagamento" },
+      { type: "image", path: "/projects/mavix/fila-producao.jpg", alt: "Fila de produção do Mavix, com produtos compostos e reserva de estoque" },
+      { type: "image", path: "/projects/mavix/infraestrutura.jpg", alt: "Painel de infraestrutura do Mavix, com métricas da API, do PostgreSQL e do Redis" },
+      { type: "image", path: "/projects/mavix/auditoria.jpg", alt: "Registro de auditoria do Mavix, com categoria, usuário, ambiente e data" },
+      { type: "image", path: "/projects/mavix/administracao.jpg", alt: "Administração da plataforma Mavix, com empresas e estado dos serviços" },
+      { type: "image", path: "/projects/mavix/conta-e-sessoes.jpg", alt: "Gerenciamento de conta, senha, dispositivos e sessões no Mavix" },
+      { type: "image", path: "/projects/mavix/login-tema-claro.jpg", alt: "Tela de acesso de uma empresa no Mavix, no tema claro" },
+      { type: "image", path: "/projects/mavix/login-administracao.jpg", alt: "Tela de acesso à administração do Mavix, no tema escuro" },
+    ],
+    resultsTitle: "O que já funciona",
+    results: [
+      "Vitrine personalizável de produtos e serviços para cada empresa, integrada aos pedidos.",
+      "Fila de produção que separa os componentes de cada produto e considera o que já existe em estoque.",
+      "Visão do gestor com recebimentos, valores a receber, custos e resultado.",
+      "Painel interno com métricas da API, do PostgreSQL, do Redis e das filas, além de auditoria e backups."
+    ],
     stack: [
       "NestJS",
       "Next.js",
       "TypeScript",
       "PostgreSQL",
       "Prisma ORM",
+      "Redis",
       "React Query",
       "Zustand",
       "Jest / Supertest",
@@ -99,7 +128,7 @@ export const projectsData: Project[] = [
     period: "Em desenvolvimento (previsão: abr/2027)",
     myRole: "Criador e Engenheiro de Software",
     challenges:
-      "O sistema é um monólito modular multi-tenant: várias empresas usam a mesma aplicação, e os dados de uma nunca podem aparecer para outra. Por isso, os testes unitários, de integração e E2E cobrem o isolamento entre empresas, as regras financeiras e a concorrência. O GitHub Actions roda checagem de tipos, lint e testes, e o monitoramento usa Sentry e Grafana.",
+      "O sistema é um monólito modular multi-tenant: várias empresas usam a mesma aplicação, cada uma com o próprio endereço de acesso, e os dados de uma nunca podem aparecer para outra. Por isso, os testes unitários, de integração e E2E cobrem o isolamento entre empresas, as regras financeiras e a concorrência. A vitrine usa SSR com cache e revalidação. O GitHub Actions roda checagem de tipos, lint e testes, e o monitoramento usa Sentry e Grafana. A conta permite ver os dispositivos conectados e encerrar sessões.",
     links: {},
   },
   {
