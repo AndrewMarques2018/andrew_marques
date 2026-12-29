@@ -9,7 +9,7 @@ export interface Experience {
 export const experienceData: Experience[] = [
   {
     id: "petskin",
-    role: "Desenvolvimento de Software e Integrações (PJ)",
+    role: "Engenheiro de Software Full Stack (PJ)",
     company: "Petskin",
     period: "mai/2026 – atual",
     details: [
