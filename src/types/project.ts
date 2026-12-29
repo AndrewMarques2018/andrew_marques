@@ -1,6 +1,7 @@
 export interface ProjectMedia {
   type: 'image' | 'video';
   path: string;
+  alt: string; // Descrição para acessibilidade e buscadores
 }
 
 export interface Project {
@@ -10,6 +11,7 @@ export interface Project {
   description: string;
   coverImage: string; // Imagem principal para o card
   gallery: ProjectMedia[]; // Galeria para a página de detalhes
+  results?: string[]; // Resultados do projeto, quando houver
   stack: string[];
   period: string;
   myRole: string;

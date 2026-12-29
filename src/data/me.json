@@ -1,6 +1,7 @@
 {
-  "avatar": "/profile.png",
+  "avatar": "/andrew-marques.jpg",
   "name": "Andrew Marques",
-  "role": "Engenheiro de Software Full Stack | Node.js, NestJS, TypeScript e React",
-  "description": "Engenheiro de software full stack com experiência profissional desde 2022. Desenvolvo checkout, integrações com ERP e CRM e automações com Node.js, NestJS, TypeScript, React e Next.js, da definição técnica à sustentação em produção."
+  "location": "Fortaleza, CE | Disponível para trabalho remoto",
+  "role": "Engenheiro de Software | Node.js, NestJS, TypeScript e React",
+  "description": "Engenheiro de software com experiência profissional desde 2022. Desenvolvo checkout, integrações com ERP e CRM e automações com Node.js, NestJS, TypeScript, React e Next.js, da definição técnica à sustentação em produção."
 }

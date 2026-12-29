@@ -16,13 +16,14 @@ const Introduction = () => {
       <div className={styles.container}>
         <div className={styles.content}>
           <div className={styles.imageContainer}>
-            <img src={me.avatar} alt="Andrew Marques" className={styles.profileImage} />
+            <img src={me.avatar} alt="Foto de Andrew Marques, engenheiro de software" className={styles.profileImage} />
           </div>
           
           <div className={styles.textContainer}>
             <span className={styles.greeting}>Olá, meu nome é</span>
             <h1 className={styles.name}>{me.name}</h1>
             <h2 className={styles.role}>&lt;{me.role} /&gt;</h2>
+            <p className={styles.location}>{me.location}</p>
             <p className={styles.description}>
               {me.description}
             </p>

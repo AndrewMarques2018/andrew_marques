@@ -2,33 +2,19 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 
-import App from './App';
-import Home from './pages/Home';
-
-// Importa nosso estilo principal
+import { routes } from './routes';
 import './styles/main.scss';
-import ProjectDetail from './pages/ProjectDetail';
 
-// Define as rotas da aplicação
-const router = createBrowserRouter([
-  {
-    path: '/',
-    element: <App />,
-    children: [
-      {
-        path: '/',
-        element: <Home />,
-      },
-      {
-        path: '/projetos/:projectId', // :projectId é o parâmetro dinâmico
-        element: <ProjectDetail />,
-      },
-    ],
-  },
-]);
-
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!;
+const app = (
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <RouterProvider router={createBrowserRouter(routes)} />
   </React.StrictMode>
 );
+
+// Em produção o HTML já vem preenchido; no modo de desenvolvimento, não.
+if (root.hasChildNodes()) {
+  ReactDOM.hydrateRoot(root, app);
+} else {
+  ReactDOM.createRoot(root).render(app);
+}

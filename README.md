@@ -1,10 +1,8 @@
 # Portfólio Pessoal de Andrew Marques
 
-![Banner do Portfólio](public/Banner.png)
+Este é o repositório do meu portfólio pessoal, desenvolvido para apresentar minhas habilidades, projetos e trajetória como Engenheiro de Software. O site foi projetado com uma estética moderna e minimalista, focado em performance e em uma experiência de usuário limpa e intuitiva.
 
-Este é o repositório do meu portfólio pessoal, desenvolvido para apresentar minhas habilidades, projetos e trajetória como Desenvolvedor Full Stack. O site foi projetado com uma estética moderna e minimalista, focado em performance e em uma experiência de usuário limpa e intuitiva.
-
-**[➡️ Visite o site ao vivo](https://SUA_URL_AQUI.netlify.app/)**
+**[➡️ Visite o site ao vivo](https://andrewmarques2018.netlify.app/)**
 
 ---
 
@@ -44,12 +42,12 @@ Siga os passos abaixo para executar o projeto localmente.
 
 1. **Clone o repositório:**
    ```bash
-   git clone [https://github.com/AndrewMarques2018/SEU-REPOSITORIO.git](https://github.com/AndrewMarques2018/SEU-REPOSITORIO.git)
+   git clone https://github.com/AndrewMarques2018/andrew_marques.git
    ```
 
 2. **Acesse a pasta do projeto:**
    ```bash
-   cd SEU-REPOSITORIO
+   cd andrew_marques
    ```
 
 3. **Instale as dependências:**
@@ -72,7 +70,9 @@ Para gerar a versão de produção otimizada do site:
 ```bash
 npm run build
 ```
-Os arquivos finais estarão na pasta `dist/`.
+Os arquivos finais estarão na pasta `dist/`. A compilação também gera um HTML próprio para cada projeto e o `sitemap.xml`.
+
+Para mudar o conteúdo, edite `src/data`. Os títulos e as descrições que aparecem no Google ficam em `src/seo/meta.ts`.
 
 ---
 
@@ -98,5 +98,5 @@ src/
 
 **Andrew Marques**
 
-- **LinkedIn:** [@andrewmarques](https://www.linkedin.com/in/andrew-marques-de-oliveira-9b7875222/)
+- **LinkedIn:** [andrewmarques2018](https://www.linkedin.com/in/andrewmarques2018/)
 - **E-mail:** andrewmarques2018@gmail.com

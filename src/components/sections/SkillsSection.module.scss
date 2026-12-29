@@ -78,6 +78,22 @@
   }
 }
 
+.practices {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: theme.$spacing-sm;
+  margin-top: theme.$spacing-xl;
+
+  li {
+    background-color: rgba(theme.$color-primary, 0.1);
+    color: theme.$color-primary;
+    padding: theme.$spacing-xs theme.$spacing-md;
+    border-radius: 20px;
+  }
+}
+
 .coursesList {
   max-width: 800px;
   margin: 0 auto;

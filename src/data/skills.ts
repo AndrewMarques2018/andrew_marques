@@ -1,8 +1,8 @@
 import type { IconType } from 'react-icons';
 import {
   SiReact, SiTypescript, SiNodedotjs, SiNextdotjs, SiNestjs,
-  SiPostgresql, SiMysql, SiDocker, SiGit,
-  SiRedis, SiPrisma, SiJest
+  SiPostgresql, SiMysql, SiDocker, SiGit, SiGithubactions,
+  SiRedis, SiPrisma, SiJest, SiSpringboot, SiFirebase, SiSentry, SiGrafana
 } from 'react-icons/si';
 
 export interface Skill {
@@ -11,30 +11,36 @@ export interface Skill {
 }
 
 export const skillsData: Skill[] = [
-  // --- Core & Arquitetura ---
-  { name: 'TypeScript (Strict)', icon: SiTypescript },
-  { name: 'NestJS', icon: SiNestjs },
+  // --- Backend ---
   { name: 'Node.js', icon: SiNodedotjs },
+  { name: 'NestJS', icon: SiNestjs },
+  { name: 'TypeScript', icon: SiTypescript },
+  { name: 'Java / Spring Boot', icon: SiSpringboot },
 
-  // --- Filas & Assincronismo ---
-  { name: 'Redis / BullMQ', icon: SiRedis },
+  // --- Frontend e mobile ---
+  { name: 'React', icon: SiReact },
+  { name: 'Next.js', icon: SiNextdotjs },
+  { name: 'React Native', icon: SiReact },
 
-  // --- Banco de Dados & ORM ---
+  // --- Dados e filas ---
   { name: 'PostgreSQL', icon: SiPostgresql },
   { name: 'Prisma ORM', icon: SiPrisma },
   { name: 'MySQL', icon: SiMysql },
+  { name: 'Firebase', icon: SiFirebase },
+  { name: 'Redis / BullMQ', icon: SiRedis },
 
-  // --- Qualidade & Testes ---
-  { name: 'Jest (Testes Unitários)', icon: SiJest },
-
-  // --- Infraestrutura ---
+  // --- Testes, entrega e monitoramento ---
+  { name: 'Jest / Supertest', icon: SiJest },
   { name: 'Docker', icon: SiDocker },
+  { name: 'GitHub Actions / CI-CD', icon: SiGithubactions },
+  { name: 'Sentry', icon: SiSentry },
+  { name: 'Grafana', icon: SiGrafana },
+  { name: 'Git', icon: SiGit },
+];
 
-  // --- Frontend (Visão de Produto) ---
-  { name: 'Next.js', icon: SiNextdotjs },
-  { name: 'React', icon: SiReact },
-  { name: 'React Native', icon: SiReact },
-
-  // --- Versionamento ---
-  { name: 'Git / CI-CD', icon: SiGit }
+// Conceitos e práticas sem ícone próprio, exibidos como etiquetas.
+export const practicesData: string[] = [
+  'APIs REST', 'Webhooks', 'Integração com ERP e CRM', 'Meios de pagamento', 'Clean Architecture',
+  'SOLID', 'Padrão Saga', 'Idempotência', 'Multi-tenancy', 'JWT', 'Playwright', 'k6',
+  'Claude Code', 'Codex', 'Gemini', 'GitHub Copilot'
 ];

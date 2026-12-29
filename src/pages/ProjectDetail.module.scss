@@ -72,7 +72,7 @@
   }
 }
 
-.descriptionSection h3 {
+.descriptionSection h2 {
   font-size: 22pt;
   margin-bottom: theme.$spacing-md;
   color: theme.$color-text-highlight;
@@ -88,12 +88,21 @@
   color: theme.$color-text;
 }
 
+.results {
+  padding-left: theme.$spacing-lg;
+
+  li {
+    font-size: 12pt;
+    line-height: 1.7;
+  }
+}
+
 .sidebar {
   background-color: theme.$color-background-light;
   padding: theme.$spacing-lg;
   border-radius: theme.$border-radius;
 
-  h3 {
+  h2 {
     font-size: 16pt;
     margin-bottom: theme.$spacing-md;
     color: theme.$color-text-highlight;

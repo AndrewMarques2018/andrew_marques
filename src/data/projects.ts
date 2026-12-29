@@ -1,220 +1,275 @@
 import type { Project } from "../types/project";
+
+// A ordem desta lista é a ordem dos cards na página inicial.
 export const projectsData: Project[] = [
   {
     id: "middleware-petskin",
-    title: "MiddlewarePetskin (Orquestrador Omnichannel)",
+    title: "Middleware Petskin: integração de CRM, ERP e pagamentos",
     shortDescription:
-      "Middleware B2B Event-Driven para conciliação de vendas, logística e pagamentos em alta disponibilidade.",
+      "Middleware em NestJS que leva a venda do CRM ao pagamento, ao ERP e à logística sem digitação manual.",
     description:
-      "Aplicação avançada de integração atuando como ponte resiliente entre múltiplos canais de venda (Mercado Livre, Amazon, Magalu, IUGU, Kommo, Mandaê) e o ERP Bling. Desenvolvida sob o padrão Clean Architecture e Arquitetura Hexagonal, a plataforma captura webhooks, aplica Anti-Corruption Layers (Mappers) para purificar payloads em contratos universais e orquestra fluxos transacionais complexos, automatizando a conciliação de ponta a ponta sem intervenção manual.",
-    coverImage: "/projects/middleware-petskin/cover.jpeg", // Sugestão: adicione uma imagem ou logo representativo
+      "Antes, cada venda exigia cadastrar o cliente, criar a fatura, enviar o link de pagamento e registrar o pedido no ERP à mão. Hoje a operação move a venda no CRM e o middleware faz o restante: gera e envia o link de pagamento já preenchido, recebe os webhooks, registra o pedido no Bling ERP e aciona e acompanha a logística. A solução integra Kommo, Iugu, Bling, Mandaê e canais de venda como Mercado Livre, Amazon e Magalu.",
+    coverImage: "/projects/middleware-petskin/cover.jpg",
     gallery: [
-      { type: "image", path: "/projects/middleware-petskin/home.png" }
+      {
+        type: "image",
+        path: "/projects/middleware-petskin/painel-auditoria.jpg",
+        alt: "Painel de auditoria do middleware com a lista de faturas, a linha do tempo do pedido e os dados de cada etapa"
+      }
     ],
-    stack: [
-      "NestJS",
-      "TypeScript (Strict)",
-      "PostgreSQL",
-      "Prisma ORM",
-      "Redis",
-      "BullMQ",
-      "Docker",
-      "Clean Architecture"
-    ],
-    period: "2026",
-    myRole: "Engenheiro de Software Full Stack",
-    challenges:
-      "O maior desafio foi garantir consistência em cenários de alta concorrência e instabilidade de APIs terceiras. Implementei um motor de Idempotência Dupla (banco e ERP) para prevenir duplicidade de faturamento e condições de corrida. O roteamento foi otimizado em O(1) via Provider Registry dinâmico. Para resiliência, estruturei Dead Letter Queues (DLQ) com backoff exponencial via BullMQ, alertas críticos no Slack via Fail-Fast e rastreabilidade total (Event Sourcing) persistida no PostgreSQL.",
-    links: {
-      live: "",
-      github: "", // Mantido privado conforme NDA comercial
-    },
-  },
-  {
-    id: "ecomap",
-    title: "EcoMap (Plataforma Sustentável)",
-    shortDescription:
-      "MVP de plataforma baseada na ecofilosofia de Rousseau, com backend modular em NestJS focado em modelagem de domínio.",
-    description:
-      "EcoMap é uma aplicação fullstack desenvolvida com foco em impacto social, fundamentada na ecofilosofia de Rousseau. Desenvolvida em colaboração com uma equipe acadêmica de 6 pessoas na UniAteneu, a plataforma mapeia mais de 100 pontos de coleta de resíduos em Fortaleza e reúne educação sobre descarte consciente. A arquitetura foi projetada de forma modular, separando contextos claros (autenticação, gestão de usuários, denúncias e ranking) para entregar um MVP coeso e alinhado às regras de negócio da instituição.",
-    coverImage: "/projects/eco-map/hero.jpeg",
-    gallery: [
-      { type: "image", path: "/projects/eco-map/home_pc.jpeg" },
-      { type: "image", path: "/projects/eco-map/mapa_pc.jpeg" },
-      { type: "image", path: "/projects/eco-map/home.jpeg" },
-      { type: "image", path: "/projects/eco-map/mapa.jpeg" },
-      { type: "image", path: "/projects/eco-map/guia.jpeg" },
+    results: [
+      "Trabalho manual por venda reduzido de cerca de 20 minutos para segundos.",
+      "Pedidos com falha são corrigidos e reprocessados a partir da etapa em que pararam, inclusive pelo celular.",
+      "Cada etapa do pedido fica registrada em logs de auditoria."
     ],
     stack: [
       "NestJS",
       "TypeScript",
       "PostgreSQL",
-      "Next.js",
-      "Google Maps API",
-      "Cloudinary"
+      "Redis / BullMQ",
+      "Prisma ORM",
+      "Docker",
+      "CI/CD",
+      "Webhooks",
+      "APIs REST",
+      "Padrão Saga",
+      "Clean Architecture"
     ],
-    period: "2026",
-    myRole: "Engenheiro de Software / Tech Lead",
+    period: "Desde mai/2026",
+    myRole: "Engenheiro de Software Full Stack",
     challenges:
-      "O principal desafio foi liderar tecnicamente a equipe de 6 pessoas, garantindo a integração contínua do trabalho multidisciplinar para a entrega do MVP. No backend, o foco foi estruturar o NestJS mantendo coesão e baixo acoplamento sem utilizar mensageria complexa, adequando a solução ao escopo acadêmico. A integração de serviços externos, como a API do Google Maps para geolocalização, demandou a criação de adaptadores isolados para não poluir as regras de domínio do sistema.",
-    links: {
-      live: "https://projetosustentabilidadefrontend-production.up.railway.app/",
-      github: "",
-    },
+      "O principal desafio foi manter os dados consistentes quando uma API externa falha no meio do caminho. Organizei o pedido em etapas com o padrão Saga e rollback, processadas em filas Redis/BullMQ com novas tentativas automáticas. A verificação de duplicidade acontece no banco e no ERP, para evitar pedidos e cobranças repetidos. Também criei uma tela de gestão de erros, na qual é possível ver o que falhou, corrigir os dados e retomar o processamento.",
+    links: {},
+  },
+  {
+    id: "checkout-petskin",
+    title: "Checkout Petskin: Pix, cartão e boleto",
+    shortDescription:
+      "Checkout em Next.js e NestJS integrado à Iugu, que reúne em um só fluxo funções antes divididas entre quatro plataformas.",
+    description:
+      "Checkout próprio para as vendas da Petskin, com pagamento por Pix, cartão e boleto. Ele aceita links preenchidos automaticamente a partir do CRM e links fixos com vendedor e comissão pré-cadastrados. As vendas seguem para o ERP e o CRM sem redigitação, e os eventos de compra são enviados à Meta para medir campanhas.",
+    coverImage: "/projects/checkout-petskin/cover.png",
+    gallery: [],
+    results: [
+      "Geração do QR Code Pix reduzida de até 14,7 s para cerca de 5 s em testes de carga.",
+      "Funções de quatro plataformas reunidas em um só fluxo.",
+      "Vendas integradas automaticamente ao ERP e ao CRM."
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "NestJS",
+      "TypeScript",
+      "Iugu",
+      "Playwright",
+      "k6",
+      "Docker",
+      "CI/CD",
+      "Meta Pixel e Conversions API"
+    ],
+    period: "Desde mai/2026",
+    myRole: "Engenheiro de Software Full Stack",
+    challenges:
+      "Sob carga, a geração do Pix chegava a 14,7 segundos. Medi o fluxo com k6 e Playwright, ajustei o processamento assíncrono e o tempo caiu para cerca de 5 segundos no mesmo tipo de teste. Na integração com a Meta, combinei Pixel e Conversions API com desduplicação de eventos, para que a mesma compra não seja contada duas vezes.",
+    links: {},
+  },
+  {
+    id: "mavix",
+    title: "Mavix: SaaS de gestão empresarial",
+    shortDescription:
+      "ERP SaaS multiempresa em NestJS e Next.js, com vendas, estoque, produção e finanças. Projeto próprio em desenvolvimento.",
+    description:
+      "Mavix é um projeto próprio de gestão empresarial para diferentes segmentos, com módulos de vendas, estoque, produção e finanças. O plano inclui conexões com e-commerces, marketplaces, serviços fiscais, instituições financeiras e logística. Está em desenvolvimento, com lançamento previsto para abril de 2027.",
+    coverImage: "/projects/mavix/cover.png",
+    gallery: [],
+    stack: [
+      "NestJS",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma ORM",
+      "React Query",
+      "Zustand",
+      "Jest / Supertest",
+      "Docker",
+      "GitHub Actions",
+      "Sentry",
+      "Grafana"
+    ],
+    period: "Em desenvolvimento (previsão: abr/2027)",
+    myRole: "Criador e Engenheiro de Software",
+    challenges:
+      "O sistema é um monólito modular multi-tenant: várias empresas usam a mesma aplicação, e os dados de uma nunca podem aparecer para outra. Por isso, os testes unitários, de integração e E2E cobrem o isolamento entre empresas, as regras financeiras e a concorrência. O GitHub Actions roda checagem de tipos, lint e testes, e o monitoramento usa Sentry e Grafana.",
+    links: {},
+  },
+  {
+    id: "visa-mob",
+    title: "Visa Mobi: aplicativo offline para inspeção sanitária",
+    shortDescription:
+      "Aplicativo React Native para inspeções em campo sem internet, com sincronização posterior com o sistema BPM.",
+    description:
+      "Aplicativo usado por equipes de inspeção sanitária em locais sem conexão. O fiscal preenche formulários e consulta termos offline. Quando a internet volta, o aplicativo sincroniza os dados com o sistema BPM (Lecom).",
+    coverImage: "/projects/visa-mob/Cover.png",
+    gallery: [
+      { type: "image", path: "/projects/visa-mob/Home.jpeg", alt: "Tela inicial do aplicativo Visa Mobi" },
+      { type: "image", path: "/projects/visa-mob/ConsultarTermos.jpeg", alt: "Consulta de termos de inspeção no Visa Mobi" },
+      { type: "image", path: "/projects/visa-mob/FormAss.jpeg", alt: "Formulário com assinatura no Visa Mobi" },
+      { type: "image", path: "/projects/visa-mob/Login.jpeg", alt: "Tela de login do Visa Mobi" },
+      { type: "image", path: "/projects/visa-mob/ReportError.jpeg", alt: "Tela para relatar erros no Visa Mobi" }
+    ],
+    stack: [
+      "React Native",
+      "TypeScript",
+      "Offline-first",
+      "SQLite / armazenamento local",
+      "Lecom BPM"
+    ],
+    period: "2023",
+    myRole: "Líder Técnico e Desenvolvedor Mobile",
+    challenges:
+      "O aplicativo não podia perder dados nem enviar a mesma inspeção duas vezes. Defini a estratégia offline-first, com uma fila que envia os dados em ordem quando há conexão. Os formulários são montados dinamicamente a partir do JSON gerado pelo BPM. Também treinei desenvolvedores durante o projeto.",
+    links: {},
   },
   {
     id: "sou-jus",
-    title: "SouJus – SaaS Jurídico",
+    title: "SouJus: SaaS para gerar petições",
     shortDescription:
-      "Plataforma SaaS jurídica em React e Firebase para gerar petições e documentos a partir de templates, com assinaturas e pagamentos.",
+      "Plataforma jurídica em React e Firebase que gera petições a partir de modelos, com assinaturas e pagamentos.",
     description:
-      "SouJus é uma plataforma web construída para automatizar a geração de documentos jurídicos. A solução envolve um motor de renderização dinâmico (PDF/DOCX) a partir de templates configuráveis e regras de negócio estritas. O ecossistema atua no modelo SaaS (Software as a Service), gerenciando acesso multi-tenant através de planos de assinatura integrados diretamente a gateways de pagamento.",
-    coverImage: "/projects/sou-jus/Cover.png",
+      "Plataforma web que automatiza a criação de documentos jurídicos. O advogado preenche os dados, escolhe os modelos e recebe a petição pronta em PDF ou DOCX. O acesso é liberado por planos de assinatura pagos pelo Mercado Pago. Desenvolvi o projeto individualmente, e ele foi entregue e está em uso pelo cliente.",
+    coverImage: "/projects/sou-jus/cover.jpg",
     gallery: [
-      { type: "image", path: "/projects/sou-jus/Cover.png" },
-      { type: "video", path: "/projects/sou-jus/NovaReclamacaoTrabalhista.mp4" },
-      { type: "image", path: "/projects/sou-jus/GerenciamentoTemplates.png" },
-      { type: "image", path: "/projects/sou-jus/GerenciamentoUsuarios.png" }
+      { type: "video", path: "/projects/sou-jus/demo-gerador-peticoes.mp4", alt: "Demonstração da criação de uma reclamação trabalhista no SouJus, com dados fictícios" },
+      { type: "image", path: "/projects/sou-jus/GerenciamentoTemplates.png", alt: "Gerenciamento de modelos de petição no SouJus" },
+      { type: "image", path: "/projects/sou-jus/gerenciamento-usuarios.jpg", alt: "Gerenciamento de usuários e permissões no SouJus" }
     ],
     stack: [
       "React",
       "JavaScript",
-      "Firebase Realtime Database",
-      "Firebase Authentication",
-      "Firebase Storage",
-      "Mercado Pago API"
+      "Firebase",
+      "Mercado Pago API",
+      "Webhooks",
+      "Controle de acesso"
     ],
     period: "2024",
     myRole: "Desenvolvedor Full Stack (Freelancer)",
     challenges:
-      "O desafio arquitetural central foi desenhar o motor de renderização de documentos, garantindo que variáveis de contexto injetassem dados dinâmicos de forma flexível e segura. A orquestração financeira foi outro ponto crítico: implementei uma arquitetura reativa para consumir Webhooks do Mercado Pago, gerenciando transições de estado assíncronas (Pix, Cartão de Crédito) e assegurando a liberação automática de acessos baseados no status de liquidação (Role-based access).",
-    links: {
-      live: "",
-      github: ""
-    }
+      "O centro do projeto é o motor de modelos, que aceita variáveis, condições e fórmulas para montar cada petição. Nos pagamentos, os webhooks do Mercado Pago atualizam a assinatura e liberam o acesso automaticamente após a confirmação do Pix ou do cartão.",
+    links: {},
   },
   {
-    id: "visa-mob",
-    title: "Visa Mob – Sistema Mobile Offline-first",
+    id: "conciliation-report",
+    title: "Conciliador de relatórios de vendas",
     shortDescription:
-      "Aplicação mobile resiliente para inspeções sanitárias, projetada com arquitetura offline-first e sincronização assíncrona com sistemas BPM.",
+      "Ferramenta em TypeScript que cruza relatórios CSV e XLSX, trata duplicidades e calcula LTV e risco de churn.",
     description:
-      "Visa Mob é uma aplicação mobile de missão crítica desenvolvida para suportar operações de inspeção sanitária em campo, utilizada por equipes técnicas em ambiente real de operação onde não há conectividade. O sistema permite a execução ininterrupta de fluxos de coleta de dados e renderização dinâmica de formulários offline. Após o restabelecimento da rede, um motor de sincronização garante a consistência e a submissão dos dados ao sistema BPM corporativo (Lecom).",
-    coverImage: "/projects/visa-mob/Cover.png",
+      "Ferramenta que reúne relatórios de pedidos, parcelas e contas a receber em uma planilha única. Ela reconhece o tipo de arquivo, cruza os registros, trata dados ausentes ou repetidos e exporta o resultado para Excel com os campos escolhidos pela pessoa.",
+    coverImage: "/projects/conciliador-relatorios/cover.png",
     gallery: [
-      { type: "image", path: "/projects/visa-mob/Home.jpeg" },
-      { type: "image", path: "/projects/visa-mob/ConsultarTermos.jpeg" },
-      { type: "image", path: "/projects/visa-mob/FormAss.jpeg" },
-      { type: "image", path: "/projects/visa-mob/Login.jpeg" },
-      { type: "image", path: "/projects/visa-mob/ReportError.jpeg" }
+      { type: "image", path: "/projects/conciliador-relatorios/home.jpg", alt: "Tela inicial do conciliador, com importação automática de relatórios" },
+      { type: "image", path: "/projects/conciliador-relatorios/conciliacao.jpg", alt: "Relatórios de pedidos, parcelas e contas a receber carregados para conciliação" },
+      { type: "image", path: "/projects/conciliador-relatorios/config.jpg", alt: "Configuração dos campos e da ordem de exportação" },
     ],
     stack: [
-      "React Native",
-      "TypeScript (Strict)",
-      "Offline-first Architecture",
-      "Local Storage / SQLite",
-      "Lecom BPM",
-      "Motor de Sincronização"
+      "TypeScript",
+      "Node.js",
+      "ETL",
+      "CSV / XLSX",
+      "Análise de dados"
     ],
-    period: "2023",
-    myRole: "Engenheiro de Software Mobile / Líder Técnico",
+    period: "2026",
+    myRole: "Engenheiro de Software",
     challenges:
-      "O desafio arquitetural central foi desenhar um mecanismo offline-first confiável para prevenir perda de dados governamentais ou envio duplicado. Implementei um motor de renderização dinâmica de formulários capaz de interpretar árvores complexas de JSON geradas pelo BPM. Desenhei também a fila de sincronização em background, que atua resolvendo conflitos de estado e garantindo que o payload final seja despachado de forma íntegra e sequencial assim que a conexão fosse detectada.",
-    links: {
-      live: "",
-      github: ""
-    }
+      "Cada relatório tem colunas e formatos próprios. Separei as regras de cada formato em schemas, para incluir um novo relatório sem alterar o motor de conciliação. Sobre os dados unificados, o sistema calcula LTV, tempo de inatividade e risco de churn.",
+    links: {},
+  },
+  {
+    id: "ecomap",
+    title: "EcoMap: mapa de pontos de descarte",
+    shortDescription:
+      "Plataforma em NestJS e Next.js que mapeia mais de 100 pontos de coleta de resíduos em Fortaleza.",
+    description:
+      "Projeto acadêmico da UniAteneu que ajuda a população a encontrar pontos de coleta, aprender a descartar resíduos e denunciar irregularidades ambientais. Reúne mapa com filtros por tipo de material, guia de descarte, denúncias e ranking de participação.",
+    coverImage: "/projects/eco-map/hero.jpeg",
+    gallery: [
+      { type: "image", path: "/projects/eco-map/home-desktop.jpg", alt: "Página inicial do EcoMap no computador" },
+      { type: "image", path: "/projects/eco-map/mapa-desktop.jpg", alt: "Mapa de pontos de coleta em Fortaleza no EcoMap" },
+      { type: "image", path: "/projects/eco-map/home.jpeg", alt: "Página inicial do EcoMap no celular" },
+      { type: "image", path: "/projects/eco-map/mapa.jpeg", alt: "Mapa do EcoMap no celular" },
+      { type: "image", path: "/projects/eco-map/guia.jpeg", alt: "Guia de descarte do EcoMap" },
+    ],
+    stack: [
+      "NestJS",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Google Maps API",
+      "Cloudinary"
+    ],
+    period: "2026",
+    myRole: "Líder Técnico e Desenvolvedor Backend",
+    challenges:
+      "Liderei uma equipe de seis pessoas até a entrega do MVP e desenvolvi o backend em NestJS, dividido em módulos de autenticação, usuários, denúncias e ranking. As integrações externas ficam isoladas em adaptadores, para não misturar seus detalhes com as regras do sistema.",
+    links: {},
   },
   {
     id: "tabelaplus-app",
-    title: "Tabela Plus — App Mobile B2B",
+    title: "Tabela Plus: aplicativo para técnicos de celular",
     shortDescription:
-      "Aplicativo React Native com forte tipagem e arquitetura modular, focado na segurança e proteção de propriedade intelectual.",
+      "Aplicativo Android e iOS em React Native para consultar a compatibilidade entre películas e aparelhos.",
     description:
-      "O Tabela Plus é um aplicativo mobile multiplataforma (Android e iOS) focado na consulta rápida de compatibilidade entre películas e modelos de aparelhos para técnicos de manutenção. O projeto reproduz a inteligência do sistema web em um ambiente nativo fluido, priorizando a proteção rigorosa de dados da empresa através do bloqueio de capturas de tela e cópia de conteúdo sensível.",
+      "Aplicativo B2B que permite a técnicos de manutenção descobrir rapidamente quais películas servem em cada modelo de aparelho. Ele leva para o celular a consulta que já existia na web e protege o conteúdo contra captura de tela e cópia.",
     coverImage: "/projects/tabela-plus/cover.png",
     gallery: [
-      { type: "image", path: "/projects/tabela-plus/auth.jpeg" },
-      { type: "image", path: "/projects/tabela-plus/home.jpeg" },
-      { type: "image", path: "/projects/tabela-plus/search.jpeg" },
-      { type: "image", path: "/projects/tabela-plus/suggestion.jpeg" },
+      { type: "image", path: "/projects/tabela-plus/auth.jpeg", alt: "Tela de acesso do Tabela Plus" },
+      { type: "image", path: "/projects/tabela-plus/home.jpeg", alt: "Tela inicial do Tabela Plus" },
+      { type: "image", path: "/projects/tabela-plus/search.jpeg", alt: "Busca de películas compatíveis no Tabela Plus" },
+      { type: "image", path: "/projects/tabela-plus/suggestion.jpeg", alt: "Envio de sugestões no Tabela Plus" },
     ],
     stack: [
       "React Native",
-      "Expo SDK 52",
+      "Expo",
       "TypeScript",
+      "Axios",
       "React Navigation",
-      "Axios (Interceptors)",
-      "EAS Build",
-      "Políticas de Segurança Nativas"
+      "EAS Build"
     ],
     period: "Jan/2025 – Fev/2025",
-    myRole: "Engenheiro de Software Mobile (Freelancer)",
+    myRole: "Desenvolvedor Mobile (Freelancer)",
     challenges:
-      "O maior desafio técnico consistiu em isolar o domínio da aplicação, construindo uma arquitetura modularizada (services, types, components) escalável. Para a camada de comunicação (Axios), criei interceptors preparados para lidar com cenários de falha de rede e uso offline limitado. A implementação de bloqueios de segurança (anti-scraping nativo e proteção de tela) exigiu compatibilização minuciosa com o Expo SDK 52, garantindo que o build gerado via EAS fosse íntegro em ambas as plataformas (Android/iOS).",
+      "O conteúdo é o principal ativo do cliente, então implementei bloqueios nativos de captura de tela e cópia compatíveis com Android e iOS. A comunicação com a API, feita com Axios, trata falhas de rede.",
     links: {
-      live: "https://tecnicosdecelular.com.br/",
-      github: ""
+      live: "https://tecnicosdecelular.com.br/tabela-plus/",
     }
   },
   {
     id: "configwave",
-    title: "ConfigWave (Arquitetura Frontend)",
+    title: "ConfigWave: painel de configurações",
     shortDescription:
-      "Design de arquitetura frontend reativa focada em cache de requisições, persistência de estado e componentização de UI.",
+      "Projeto de estudo em Vue 3 e TypeScript com tema claro e escuro, cache de requisições e código público.",
     description:
-      "O ConfigWave é uma aplicação que explora conceitos avançados de arquitetura no frontend, focando em roteamento dinâmico, persistência de preferências de usuário e requisições assíncronas cacheadas. Construído sobre o ecossistema Vue 3 com tipagem rigorosa em TypeScript, o projeto atua como um laboratório de boas práticas (Design System componentizado), utilizando TanStack Query para otimização de consultas e SCSS para a estruturação semântica do tema visual claro/escuro.",
+      "Painel de configurações com tema claro e escuro, preferências salvas no navegador e componentes documentados no Storybook. O código está disponível no GitHub.",
     coverImage: "/projects/configwave/cover.png",
     gallery: [
-      { type: "image", path: "/projects/configwave/ConfigPage.png" },
-      { type: "image", path: "/projects/configwave/LigtMode.png" },
-      { type: "image", path: "/projects/configwave/ConfigTheme.jpeg" },
+      { type: "image", path: "/projects/configwave/ConfigPage.png", alt: "Página de configurações do ConfigWave" },
+      { type: "image", path: "/projects/configwave/LigtMode.png", alt: "ConfigWave no tema claro" },
+      { type: "image", path: "/projects/configwave/ConfigTheme.jpeg", alt: "Escolha de tema no ConfigWave" },
     ],
     stack: [
       "Vue 3",
       "TypeScript",
-      "SCSS Modules",
+      "TanStack Query",
+      "Storybook",
       "PrimeVue",
-      "TanStack Query (Caching)",
-      "Storybook (Design System)"
+      "SCSS"
     ],
     period: "Out/2025",
-    myRole: "Engenheiro de Software Frontend",
+    myRole: "Desenvolvedor Frontend",
     challenges:
-      "A complexidade estrutural girou em torno do gerenciamento de estado global combinado com caching assíncrono. O TanStack Query foi implementado para orquestrar requisições e aplicar invalidação inteligente, evitando renderizações desnecessárias. Na camada de UI, desenvolvi composables customizados para a alternância de temas (Dark/Light mode) persistidos localmente. O desenvolvimento foi guiado por componentes isolados e validados no Storybook, abstraindo completamente a camada de estilos (SCSS) da lógica de negócios, garantindo previsibilidade e manutenibilidade.",
+      "Usei TanStack Query para guardar respostas em cache e evitar requisições repetidas, e composables próprios para alternar e salvar o tema. Os componentes foram criados de forma isolada no Storybook, separados das regras da aplicação.",
     links: {
       live: "https://sgbr.netlify.app/",
       github: "https://github.com/AndrewMarques2018/sgbr",
-    }
-  },
-  {
-    id: "conciliation-report",
-    title: "Conciliador de Relatórios",
-    shortDescription:
-      "Pipeline ETL em memória baseado em Schema-Driven Design para consolidação de transações, resolução de conflitos e geração de métricas de BI.",
-    description:
-      "Motor analítico de processamento e conciliação de dados transacionais multiplataforma desenvolvido em TypeScript puro. O sistema atua como um pipeline ETL em memória, ingerindo relatórios não estruturados e heterogêneos (CSV/XLSX), tratando inconsistências de entidades via Data Coalescing e achatando relacionamentos complexos (1:N) para fornecer planilhas consolidadas e métricas analíticas para equipes de estratégia e negócios.",
-    coverImage: "/projects/conciliador-relatorios/cover.png",
-    gallery: [
-      { type: "image", path: "/projects/conciliador-relatorios/home.png" },
-      { type: "image", path: "/projects/conciliador-relatorios/conciliacao.png" },
-      { type: "image", path: "/projects/conciliador-relatorios/config.png" },
-    ],
-    stack: [
-      "TypeScript (Strict)",
-      "Node.js",
-      "ETL Pipeline em Memória",
-      "Schema-Driven Architecture",
-      "Data Coalescing & Normalização",
-      "Business Intelligence (BI)"
-    ],
-    period: "2026",
-    myRole: "Engenheiro de Software (Design de Algoritmos e Arquitetura)",
-    challenges:
-      "O principal desafio de engenharia foi projetar uma arquitetura declarativa orientada a schemas (Schema-driven), segregando a lógica central do motor das regras de formatação dinâmicas. Foi necessário desenhar algoritmos de alta eficiência para consolidação em memória sobre séries temporais de compras, resolvendo entidades duplicadas, aplicando fallbacks para dados ausentes e calculando de forma precisa métricas cruciais de retenção (LTV, janela de inatividade e risco de Churn) sem sobrecarregar a memória da aplicação.",
-    links: {
-      live: "",
-      github: "" // Privado conforme escopo corporativo
     }
   },
 ];

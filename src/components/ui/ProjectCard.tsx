@@ -20,7 +20,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
     <Link to={`/projetos/${project.id}`} className={styles.cardLink} aria-label={`Ver detalhes do projeto ${project.title}`}>
       <div className={styles.card}>
         <div className={styles.mediaContainer}>
-          <img src={project.coverImage} alt={`Capa do projeto ${project.title}`} className={styles.media} />
+          <img src={project.coverImage} alt={`Capa do projeto ${project.title}`} className={styles.media} loading="lazy" />
         </div>
 
         <div className={styles.content}>

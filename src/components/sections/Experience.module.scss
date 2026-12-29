@@ -1,0 +1,52 @@
+@use '../../styles/theme' as theme;
+
+.experience {
+  padding: theme.$spacing-xxl 0;
+}
+
+.container {
+  max-width: theme.$breakpoint-lg;
+  margin: 0 auto;
+  padding: 0 theme.$spacing-xl;
+}
+
+.title {
+  text-align: center;
+  font-size: 24pt;
+  margin-bottom: theme.$spacing-xxl;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: theme.$color-primary;
+    margin: theme.$spacing-sm auto 0;
+  }
+}
+
+.job {
+  background-color: theme.$color-background-light;
+  border-left: 4px solid theme.$color-primary;
+  border-radius: theme.$border-radius;
+  padding: theme.$spacing-lg;
+  margin-bottom: theme.$spacing-lg;
+
+  h3 {
+    font-size: 1.2rem;
+  }
+
+  ul {
+    padding-left: theme.$spacing-lg;
+  }
+
+  li {
+    line-height: 1.6;
+    margin-bottom: theme.$spacing-sm;
+  }
+}
+
+.company {
+  color: theme.$color-primary;
+  margin: theme.$spacing-xs 0 theme.$spacing-md;
+}

@@ -8,7 +8,7 @@ export const coursesData: Course[] = [
   {
     title: 'Engenharia de Software (Graduação)',
     institution: 'Universidade UniAteneu',
-    year: 'Em andamento'
+    year: 'em andamento, jan/2026 a dez/2029 (previsão)'
   },
   {
     title: 'Engenharia de Plataformas e DevOps',
@@ -16,7 +16,7 @@ export const coursesData: Course[] = [
     year: '2025'
   },
   {
-    title: 'Bancos de Dados Relacionais & Arquitetura',
+    title: 'Bancos de Dados Relacionais e Arquitetura',
     institution: 'Udemy (40h)',
     year: '2024'
   },

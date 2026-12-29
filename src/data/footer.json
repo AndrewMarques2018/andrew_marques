@@ -1,8 +1,8 @@
 {
-  "about": "Engenheiro de software full stack focado em integrações, pagamentos e automação de processos, com atenção à consistência dos dados e ao tratamento de falhas.",
+  "about": "Engenheiro de software focado em integrações, pagamentos e automação de processos, com atenção à consistência dos dados e ao tratamento de falhas.",
   "specialty": {
     "title": "Especialidade",
-    "description": "Ecossistema Node.js, NestJS e TypeScript (Strict). Atuação em APIs REST resilientes, Clean Architecture, filas (Redis/BullMQ), modelagem relacional (PostgreSQL) e testes automatizados (Jest)."
+    "description": "Backend com Node.js, NestJS e TypeScript, e interfaces com React e Next.js. APIs REST, integrações por webhooks, filas com Redis/BullMQ, PostgreSQL e testes automatizados."
   },
   "contacts": [
     {

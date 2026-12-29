@@ -44,25 +44,29 @@ const Header = () => {
   return (
     <header className={headerClasses}>
       <div className={styles.container}>
-        <a href="#top" className={styles.logo}>
+        <a href="/" aria-label="Página inicial" className={styles.logo}>
           <img src={logo} alt="Logo Andrew Marques" />
         </a>
 
         <nav className={navClasses}>
           <ul>
-            {/* Adicionaremos links para as seções aqui no futuro */}
             <li>
-              <a onClick={closeMenu} href="#projetos">
+              <a onClick={closeMenu} href="/#projetos">
                 Projetos
               </a>
             </li>
             <li>
-              <a onClick={closeMenu} href="#habilidades">
+              <a onClick={closeMenu} href="/#experiencia">
+                Experiência
+              </a>
+            </li>
+            <li>
+              <a onClick={closeMenu} href="/#habilidades">
                 Habilidades
               </a>
             </li>
             <li>
-              <a onClick={closeMenu} href="#contato">
+              <a onClick={closeMenu} href="/#contato">
                 Contato
               </a>
             </li>
@@ -82,6 +86,7 @@ const Header = () => {
             <a
               href="/Andrew_Marques_Engenheiro_Software.pdf"
               download
+              aria-label="Baixar currículo em PDF"
               className={styles.downloadIcon}
               onClick={closeMenu}
             >

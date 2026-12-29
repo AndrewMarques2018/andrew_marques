@@ -14,7 +14,7 @@ const Projects = ({ id }: ProjectsProps) => {
   return (
     <section id={id} className={styles.projects}>
       <div className={styles.container}>
-        <h2 className={styles.title}>Projetos em Destaque</h2>
+        <h2 className={styles.title}>Projetos em destaque</h2>
         <div className={styles.grid}>
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
