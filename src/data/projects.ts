@@ -22,7 +22,7 @@ export const projectsData: Project[] = [
       "Clean Architecture"
     ],
     period: "2026",
-    myRole: "Engenheiro de Software Especialista",
+    myRole: "Engenheiro de Software Full Stack",
     challenges:
       "O maior desafio foi garantir consistência em cenários de alta concorrência e instabilidade de APIs terceiras. Implementei um motor de Idempotência Dupla (banco e ERP) para prevenir duplicidade de faturamento e condições de corrida. O roteamento foi otimizado em O(1) via Provider Registry dinâmico. Para resiliência, estruturei Dead Letter Queues (DLQ) com backoff exponencial via BullMQ, alertas críticos no Slack via Fail-Fast e rastreabilidade total (Event Sourcing) persistida no PostgreSQL.",
     links: {
@@ -66,7 +66,7 @@ export const projectsData: Project[] = [
     id: "sou-jus",
     title: "SouJus – SaaS Jurídico",
     shortDescription:
-      "Plataforma SaaS B2B com infraestrutura Serverless focada na geração automatizada de contratos e conciliação de pagamentos.",
+      "Plataforma SaaS jurídica em React e Firebase para gerar petições e documentos a partir de templates, com assinaturas e pagamentos.",
     description:
       "SouJus é uma plataforma web construída para automatizar a geração de documentos jurídicos. A solução envolve um motor de renderização dinâmico (PDF/DOCX) a partir de templates configuráveis e regras de negócio estritas. O ecossistema atua no modelo SaaS (Software as a Service), gerenciando acesso multi-tenant através de planos de assinatura integrados diretamente a gateways de pagamento.",
     coverImage: "/projects/sou-jus/Cover.png",
@@ -77,15 +77,15 @@ export const projectsData: Project[] = [
       { type: "image", path: "/projects/sou-jus/GerenciamentoUsuarios.png" }
     ],
     stack: [
-      "Node.js",
-      "TypeScript",
       "React",
-      "Serverless Architecture",
-      "Mercado Pago API",
-      "Arquitetura Orientada a Eventos (Webhooks)"
+      "JavaScript",
+      "Firebase Realtime Database",
+      "Firebase Authentication",
+      "Firebase Storage",
+      "Mercado Pago API"
     ],
     period: "2024",
-    myRole: "Engenheiro de Software (Arquitetura e Implementação)",
+    myRole: "Desenvolvedor Full Stack (Freelancer)",
     challenges:
       "O desafio arquitetural central foi desenhar o motor de renderização de documentos, garantindo que variáveis de contexto injetassem dados dinâmicos de forma flexível e segura. A orquestração financeira foi outro ponto crítico: implementei uma arquitetura reativa para consumir Webhooks do Mercado Pago, gerenciando transições de estado assíncronas (Pix, Cartão de Crédito) e assegurando a liberação automática de acessos baseados no status de liquidação (Role-based access).",
     links: {

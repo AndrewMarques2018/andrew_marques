@@ -1,6 +1,6 @@
 {
   "avatar": "/profile.png",
   "name": "Andrew Marques",
-  "role": "Software Engineer | NestJS & TypeScript Specialist",
-  "description": "Software Engineer focado em transformar processos complexos de negócio em sistemas sustentáveis, escaláveis e integráveis. Atuação no ecossistema TypeScript, Node.js e NestJS, com experiência prática em arquitetura de sistemas distribuídos, Clean Architecture, DDD e Event-Driven Architecture — aplicadas a integrações críticas com ERPs, marketplaces, plataformas financeiras e sistemas governamentais."
+  "role": "Engenheiro de Software Full Stack | Node.js, NestJS, TypeScript e React",
+  "description": "Engenheiro de software full stack com experiência profissional desde 2022. Desenvolvo checkout, integrações com ERP e CRM e automações com Node.js, NestJS, TypeScript, React e Next.js, da definição técnica à sustentação em produção."
 }

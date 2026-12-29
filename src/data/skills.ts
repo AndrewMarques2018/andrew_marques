@@ -1,8 +1,8 @@
 import type { IconType } from 'react-icons';
 import {
   SiReact, SiTypescript, SiNodedotjs, SiNextdotjs, SiNestjs,
-  SiPostgresql, SiMysql, SiDocker, SiAmazon, SiGit,
-  SiRedis, SiApachekafka, SiPrisma, SiJest
+  SiPostgresql, SiMysql, SiDocker, SiGit,
+  SiRedis, SiPrisma, SiJest
 } from 'react-icons/si';
 
 export interface Skill {
@@ -16,9 +16,8 @@ export const skillsData: Skill[] = [
   { name: 'NestJS', icon: SiNestjs },
   { name: 'Node.js', icon: SiNodedotjs },
 
-  // --- Mensageria & Assincronismo ---
+  // --- Filas & Assincronismo ---
   { name: 'Redis / BullMQ', icon: SiRedis },
-  { name: 'Kafka', icon: SiApachekafka },
 
   // --- Banco de Dados & ORM ---
   { name: 'PostgreSQL', icon: SiPostgresql },
@@ -28,9 +27,8 @@ export const skillsData: Skill[] = [
   // --- Qualidade & Testes ---
   { name: 'Jest (Testes Unitários)', icon: SiJest },
 
-  // --- Infraestrutura & Cloud ---
+  // --- Infraestrutura ---
   { name: 'Docker', icon: SiDocker },
-  { name: 'AWS', icon: SiAmazon },
 
   // --- Frontend (Visão de Produto) ---
   { name: 'Next.js', icon: SiNextdotjs },

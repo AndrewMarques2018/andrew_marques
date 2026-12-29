@@ -70,7 +70,7 @@ const Header = () => {
 
           <div className={styles.resumeContent}>
             <a
-              href="/Andrew_Marques_Eng_Software.html"
+              href="/Andrew_Marques_Engenheiro_Software.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.resumeButton}
